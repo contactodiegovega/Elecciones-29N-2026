@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function PorraPage() {
-  const editorial: PorraEditorial | null = process.env.ELECTIONS_INTERNAL_REVIEW === "1"
+  const allowEditorialIntervals = process.env.ELECTIONS_INTERNAL_REVIEW === "1" || process.env.NODE_ENV === "development";
+  const editorial: PorraEditorial | null = allowEditorialIntervals
     ? PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "../config/porra_editorial_reference.json"), "utf8")))
     : null;
   return <Porra29N editorial={editorial} />;

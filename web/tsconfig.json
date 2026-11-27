@@ -32,6 +32,7 @@
     "*.ts",
     ".next-minimal-check/types/**/*.ts",
     ".next-porra-internal/types/**/*.ts",
+    ".next-porra-public/types/**/*.ts",
     ".next/types/**/*.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
@@ -39,7 +40,7 @@
     "lib/**/*.ts",
     "next-env.d.ts",
     "tests/**/*.ts",
-    ".next-porra-public/types/**/*.ts"
+    ".next-porra-local/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
