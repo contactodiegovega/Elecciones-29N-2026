@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import type { PorraEditorial } from "@/lib/porra-editorial";
 
 const PARTIES = [
   { id: "PP", label: "PP", name: "Partido Popular", color: "#1B5FCC" },
@@ -56,7 +57,7 @@ function validate(values: Values): string | null {
   return null;
 }
 
-export default function Porra29N() {
+export default function Porra29N({ editorial = null }: { editorial?: PorraEditorial | null }) {
   const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const storedValues = useMemo(() => {
     if (!stored) return emptyValues();
@@ -67,6 +68,7 @@ export default function Porra29N() {
   const values = draft ?? storedValues;
   const error = validate(values);
   const displayStatus = status || (stored ? "Intervalos recuperados de este navegador." : "");
+  const editorialDate = editorial?.as_of.split("-").reverse().join("/") ?? "";
 
   const update = (id: PartyId, field: keyof Pair, value: string) => {
     const base = draft ?? storedValues;
@@ -101,6 +103,25 @@ export default function Porra29N() {
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-600 md:text-lg">Introduce un intervalo de escaños para PP, PSOE, Vox y Frente Amplio. Solo se guarda en tu navegador: no se envía, no se publica y no se presenta como encuesta.</p>
       <p className="mt-3 text-xs text-stone-500">Candidaturas según el catálogo definitivo proclamado. Frente Amplio es una coalición electoral, no un partido ni una familia electoral.</p>
     </header>
+
+    <section className="rounded-xl border-2 border-accent/30 bg-stone-50 p-4 md:p-6" aria-labelledby="editorial-porra-title">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div><p className="eyebrow">Referencia editorial · no modelo propio</p><h2 id="editorial-porra-title" className="mt-1 text-2xl font-extrabold tracking-tight">Mi porra para el 29N</h2></div>
+        {editorial && <span className="rounded-full border border-line bg-white px-2 py-1 text-xs text-stone-600">Vista de revisión interna</span>}
+      </div>
+      {editorial ? <>
+        <p className="mt-2 text-sm leading-relaxed text-stone-600">Horquillas iniciales recogidas en {editorial.poll_count} sondeos con datos hasta el {editorialDate}. Referencia externa, no un modelo estadístico propio.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {editorial.parties.map(party => <section key={party.id} className="rounded-xl border border-line bg-white p-4" style={{ borderTopColor: party.color, borderTopWidth: 6 }} aria-label={`Horquilla editorial de ${party.label}`}>
+            <div className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded-full" style={{ background: party.color }} /><p className="text-lg font-extrabold" style={{ color: party.color }}>{party.label}</p></div>
+            <p className="mt-3 text-2xl font-extrabold text-ink">{party.min}–{party.max}</p>
+            <p className="mt-1 text-xs text-stone-500">diputados</p>
+          </section>)}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-stone-600">{editorial.note} Las horquillas no se suman como si fueran un escenario electoral conjunto.</p>
+        <p className="mt-2 text-xs text-stone-500">Fuente: <a className="text-accent underline" href={editorial.source.url} target="_blank" rel="noreferrer">{editorial.source.label}</a> · datos hasta {editorialDate}.</p>
+      </> : <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950" role="status"><p className="font-semibold">Horquillas de referencia no publicadas durante la restricción vigente.</p><p className="mt-1">La sección está preparada en un archivo de configuración interno único. No se exponen cifras ni fuentes de sondeos en la web pública.</p></div>}
+    </section>
 
     <section className="editorial-panel p-4 md:p-6" aria-labelledby="porra-title">
       <h2 id="porra-title" className="text-xl font-bold tracking-tight">Tus intervalos</h2>

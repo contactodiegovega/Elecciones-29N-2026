@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import Porra29N from "@/components/Porra29N";
+import { PorraEditorialSchema, type PorraEditorial } from "@/lib/porra-editorial";
 
 // Página local de la porra; no publica datos ni resultados.
 
@@ -9,5 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function PorraPage() {
-  return <Porra29N />;
+  const editorial: PorraEditorial | null = process.env.ELECTIONS_INTERNAL_REVIEW === "1"
+    ? PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "../config/porra_editorial_reference.json"), "utf8")))
+    : null;
+  return <Porra29N editorial={editorial} />;
 }
