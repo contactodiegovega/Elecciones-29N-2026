@@ -1,0 +1,76 @@
+{
+  "id": "cis3550-upl-leon",
+  "classification": "internal_review_only",
+  "source": {
+    "title": "Estudio postelectoral de las elecciones autonómicas de Castilla y León de 2026",
+    "institution": "Centro de Investigaciones Sociológicas",
+    "study_number": 3550,
+    "url": "https://www.cis.es/es/estudios/postelectoral-elecciones-autonomicas-2026-comunidad-autonoma-de-castilla-y-leon",
+    "published_at": "2026-04-29",
+    "fieldwork_start": "2026-03-30",
+    "fieldwork_end": "2026-04-01",
+    "download_url": "https://www.cis.es/documents/20117/13893795/MD3550.zip",
+    "download_sha256": "9872611e964e94288bcae338974e9e1cdfc54e36f1ee71399e338bc7522a3b42",
+    "codebook_sha256": "216e28c65dfaf1de7c86c6a47ab08366c3462ac7f35c6ed46568352f571e9655"
+  },
+  "threshold": {
+    "min_n": 30,
+    "min_ess": 20,
+    "method": "Wilson al 95% sobre ESS aproximado por Kish; sin PSU ni estratos publicados"
+  },
+  "groups": {
+    "general2023": {
+      "label": "Recuerda haber votado UPL en las generales de 2023",
+      "variable": "RECUVOTOG",
+      "code": 801,
+      "n": 14,
+      "sum_weights": 7.041,
+      "ess": 12.06,
+      "status": "insufficient"
+    },
+    "regional2026": {
+      "label": "Recuerda haber votado UPL en las autonómicas de 2026",
+      "variable": "RECUVOTOCYL",
+      "code": 801,
+      "n": 82,
+      "sum_weights": 67.419,
+      "ess": 39.21,
+      "status": "small_with_fragile_cells"
+    }
+  },
+  "categories": [
+    { "key": "abstencion", "label": "Abstención", "n2023": 1, "pct2023": 3.52, "low2023": null, "high2023": null, "n2026": 2, "pct2026": 1.45, "low2026": null, "high2026": null },
+    { "key": "psoe", "label": "PSOE", "n2023": 1, "pct2023": 5.46, "low2023": null, "high2023": null, "n2026": 18, "pct2026": 26.38, "low2026": 15.2, "high2026": 41.8 },
+    { "key": "pp", "label": "PP", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 8, "pct2026": 15.28, "low2026": 7.2, "high2026": 29.6 },
+    { "key": "vox", "label": "Vox", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 4, "pct2026": 3.16, "low2026": 0.6, "high2026": 14.0 },
+    { "key": "frenteAmplio", "label": "Frente Amplio", "n2023": 0, "pct2023": null, "low2023": null, "high2023": null, "n2026": 0, "pct2026": null, "low2026": null, "high2026": null },
+    { "key": "podemos", "label": "Podemos", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 1, "pct2026": 0.74, "low2026": null, "high2026": 10.2 },
+    { "key": "sumar", "label": "SUMAR (familia anterior)", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 1, "pct2026": 0.79, "low2026": null, "high2026": 10.3 },
+    { "key": "upl", "label": "UPL de nuevo", "n2023": 11, "pct2023": 85.31, "low2023": null, "high2023": null, "n2026": 20, "pct2026": 23.12, "low2026": 12.7, "high2026": 38.3 },
+    { "key": "alantre", "label": "Proyecto Alantre", "n2023": 0, "pct2023": null, "low2023": null, "high2023": null, "n2026": 0, "pct2026": null, "low2026": null, "high2026": null },
+    { "key": "prepal", "label": "PREPAL", "n2023": 0, "pct2023": null, "low2023": null, "high2023": null, "n2026": 0, "pct2026": null, "low2026": null, "high2026": null },
+    { "key": "otras", "label": "Otras candidaturas", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 4, "pct2026": 3.14, "low2026": 0.6, "high2026": 14.0 },
+    { "key": "blanco", "label": "Voto en blanco", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 3, "pct2026": 2.18, "low2026": 0.3, "high2026": 12.6 },
+    { "key": "nulo", "label": "Voto nulo", "n2023": 0, "pct2023": 0, "low2023": null, "high2023": null, "n2026": 4, "pct2026": 5.07, "low2026": 1.4, "high2026": 16.8 },
+    { "key": "indecision", "label": "No sabe / no contesta", "n2023": 1, "pct2023": 5.71, "low2023": null, "high2023": null, "n2026": 17, "pct2026": 18.68, "low2026": 9.5, "high2026": 33.4 }
+  ],
+  "sensitivity": [
+    { "weight": "Sin ponderar", "psoe": 21.95, "pp": 9.76, "upl": 24.39, "indecision": 20.73 },
+    { "weight": "PESO1", "psoe": 24.06, "pp": 15.73, "upl": 23.59, "indecision": 19.33 },
+    { "weight": "PESOPROV1", "psoe": 26.38, "pp": 15.28, "upl": 23.12, "indecision": 18.68 }
+  ],
+  "limitations": [
+    "El campo se realizó antes de que UPL anunciara, el 13 de octubre de 2026, que no concurriría a las generales.",
+    "Las respuestas son preferencias declaradas en un escenario hipotético con UPL presente, no transferencias observadas al 29 de noviembre.",
+    "El subgrupo de quienes recuerdan UPL en 2023 tiene 14 casos y una muestra efectiva de 12,06; no permite estimar porcentajes estables.",
+    "El subgrupo de quienes recuerdan UPL en 2026 tiene 82 casos; varias categorías tienen menos de 5 casos y no deben mostrarse como porcentajes puntuales.",
+    "No hay PSU ni estratos en los microdatos públicos, por lo que los intervalos son aproximados con muestra efectiva y no errores de muestreo diseño-based.",
+    "La categoría SUMAR de marzo no es equivalente a Frente Amplio; FA, Proyecto Alantre y PREPAL no estaban medidos como opciones generales.",
+    "No sustituyen a los resultados oficiales ni a la ficha técnica del BOE de candidaturas proclamadas."
+  ],
+  "not_measured": [
+    "Frente Amplio no figuraba como candidatura general en el campo de marzo de 2026.",
+    "Proyecto Alantre y PREPAL no figuraban como opciones generales medibles en el cuestionario.",
+    "SyM / La Nueva Crónica publicó el 15 de noviembre una tabla por recuerdo de voto, pero no cruza específicamente a los votantes de UPL."
+  ]
+}

@@ -30,13 +30,14 @@
   },
   "include": [
     "*.ts",
+    ".next/types/**/*.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
     "components/**/*.tsx",
     "lib/**/*.ts",
     "next-env.d.ts",
     "tests/**/*.ts",
-    ".next/types/**/*.ts"
+    ".next-minimal-check/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

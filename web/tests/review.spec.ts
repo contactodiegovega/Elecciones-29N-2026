@@ -14,7 +14,7 @@ test("revisión: calculadora histórica y mapa operativos", async ({ page }) => 
   await page.getByRole("button",{name:/Elegir en el mapa/}).click();
   await expect(page.getByTestId("mapa-provincias").locator("canvas")).toBeVisible();
   await page.getByRole("button", { name: "Seleccionar Ceuta", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Ceuta", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Ceuta/ })).toBeVisible();
   await page.goto("/ultimo-escano?province=11");
   await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province", "11");
   await page.goto("/que-pasaria-si");

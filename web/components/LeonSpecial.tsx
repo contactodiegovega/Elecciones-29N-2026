@@ -5,9 +5,12 @@ import EChart from "./EChart";
 import DhondtLesson from "./DhondtLesson";
 import LeonSimulator from "./LeonSimulator";
 import LeonMunicipal from "./LeonMunicipal";
+import UplScenarioExplorer from "./UplScenarioExplorer";
+import UplStudyChart from "./UplStudyChart";
 import { LeonElectionHistory, LeonParticipation, LeonUPLHistory } from "./LeonHistoryCharts";
 import type { LeonSpecial as SpecialData } from "@/lib/leon";
 import type { ProvinceData } from "@/lib/province";
+import type { UplScenario, UplStudy } from "@/lib/upl-analysis";
 import { analyzeLastSeat, shortCandidacy } from "@/lib/last-seat";
 import { fmtInt, fmtDec, fmtPct } from "@/lib/utils";
 import { electionLabel } from "@/lib/analysis";
@@ -16,12 +19,13 @@ function StoryHeading({ number, title, question, children }: { number: string; t
   return <header><p className="eyebrow">{number} · Especial León</p><h2>{title}</h2><p className="leon-question">{question}</p>{children && <p className="leon-intro">{children}</p>}</header>;
 }
 
-export default function LeonSpecial({ data, province }: { data: SpecialData; province: ProvinceData }) {
+export default function LeonSpecial({ data, province, study = null }: { data: SpecialData; province: ProvinceData; study?: UplStudy | null }) {
   const result = analyzeLastSeat(province.rows, 4, province.turnout.votos_blancos);
   const first = data.general[0], last = data.general.at(-1)!, regional = data.regional.at(-1)!;
   const annual = data.population.annual.at(-1)!;
   const adults = data.population.ages.slice(1).reduce((n, r) => n + r.value, 0);
   const [municipal, setMunicipal] = useState(false);
+  const [uplScenario, setUplScenario] = useState<UplScenario | null>(null);
   const topUPL = data.municipalities.filter(r => r.date === "2026-03-15" && r.upl_share != null).sort((a, b) => b.upl_share! - a.upl_share!).slice(0, 3);
   const censusOption = {
     grid: { left: 55, right: 15, top: 30, bottom: 65, containLabel: true },
@@ -54,7 +58,7 @@ export default function LeonSpecial({ data, province }: { data: SpecialData; pro
       {[
         ["capitulo-1", "1. Una provincia que ha cambiado"],
         ["capitulo-2", "2. Dos urnas, dos comportamientos"],
-        ["capitulo-3", "3. Sin UPL en la papeleta"],
+        ["capitulo-3", "3. El voto UPL, en perspectiva"],
         ["capitulo-4", "4. Cuatro diputados"],
         ["fuentes", "Fuentes"],
       ].map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}
@@ -111,15 +115,18 @@ export default function LeonSpecial({ data, province }: { data: SpecialData; pro
     </section>
 
     <section id="capitulo-3" className="leon-chapter">
-      <StoryHeading number="Capítulo 3" title="¿Qué ocurre cuando UPL no se presenta?" question="¿Qué sabemos y qué no puede afirmarse con los datos disponibles?">La ausencia de una candidatura no permite repartir automáticamente sus votos anteriores entre las listas presentes en 2026.</StoryHeading>
+      <StoryHeading number="Capítulo 3" title="UPL no se presenta: ¿qué opciones tiene su electorado?" question="Analizamos los resultados anteriores y las encuestas disponibles para estudiar posibles cambios de voto">La ausencia de UPL no reparte sus votos: aquí se separan preferencias declaradas, resultados observados y escenarios explícitos.</StoryHeading>
       <div id="sin-upl" className="leon-story leon-substory">
-        <p className="leon-intro">En 2026 UPL no concurre al Congreso por León. El resultado de 2023 y el de las autonómicas de marzo son observaciones de dos procesos distintos: sirven para describir tendencias, no para asignar electores individuales ni votos transferibles.</p>
-        <h3 className="mt-6 text-xl font-bold">Voto dual: qué permiten investigar las encuestas</h3>
-        <p className="mt-3">Se ha verificado un cuestionario postelectoral del CIS de la primavera de 2026 que pregunta por el voto autonómico, el recuerdo de generales y una elección general hipotética. Es evidencia adecuada para investigar respuestas de una misma persona, a diferencia de comparar resultados agregados.</p>
-        <p className="mt-3">Su ámbito es Castilla y León y requiere filtrar la provincia, aplicar las ponderaciones pertinentes y comprobar el tamaño real del subgrupo UPL. Además, precede al anuncio de octubre: no mide la respuesta a una papeleta sin UPL. No se han validado aquí microdatos ni porcentajes de transferencia.</p>
-        <p className="mt-3">También se verificó la publicación provincial de SyM Consulting para La Nueva Crónica. Su campo atravesó la decisión de UPL y «Otros» no equivale a una candidatura UPL. Las cifras y derivados de sondeos están retirados durante la restricción vigente; la ficha interna documenta los detalles.</p>
-        <details id="encuestas" className="advanced-fold mt-6"><summary>Encuestas: cobertura investigada y restricción de difusión</summary><div className="leon-note" role="status"><strong>Datos de sondeos no disponibles.</strong> Durante la restricción del 24 al 28/11/2026 no se reproducen cifras ni derivados en HTML, JSON o calculadoras. No existe desbloqueo automático por fecha.</div><p className="text-sm">Se verificaron la publicación provincial de SyM/La Nueva Crónica, su bloque municipal independiente y un estudio postelectoral autonómico del CIS con cuestionario y ficha técnica. Un sondeo municipal no describe la provincia; una estimación territorial de una encuesta nacional no equivale a entrevistas realizadas en León.</p><p className="mt-3 text-sm">La investigación no constituye un inventario exhaustivo de todas las hemerotecas. Las fichas, documentos y búsquedas permanecen en el informe interno, fuera de los archivos públicos. No se ha validado un cruce individual UPL ni una predicción electoral propia. Los experimentos retrospectivos de ML se conservan.</p><a className="mt-4 inline-block text-sm text-accent underline" href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#a69">LOREG · artículo 69.7 ↗</a></details>
-        <details className="advanced-fold mt-4"><summary>Las candidaturas reales de 2026: Frente Amplio y todas las listas</summary><p className="mt-4 text-sm"><strong>Frente Amplio (FA)</strong> está proclamada al Congreso en León y la encabeza <strong>Rubén Estévez Miguel</strong>. La información política local identifica ese espacio con Izquierda Unida y Sumar; no es la misma candidatura jurídica de Sumar en 2023 ni se le asignan automáticamente sus votos. Podemos, Proyecto Alantre y PREPAL son listas propias. UPL no concurre.</p><div className="overflow-auto"><table className="analysis-table"><caption>Congreso · León · BOE de 3 noviembre de 2026 · {data.candidate_details.length} listas proclamadas</caption><thead><tr><th>Candidatura</th><th>Cabeza de lista</th></tr></thead><tbody>{data.candidate_details.map(c => <tr key={c.label}><th>{c.label}</th><td>{c.leader}</td></tr>)}</tbody></table></div><p className="text-xs text-stone-500">La candidatura no proclamada se excluye. Las candidaturas al Senado no se usan para el simulador del Congreso.</p></details>
+        <p className="leon-intro">En 2026 UPL no concurre al Congreso por León. El 13 de octubre su Consejo General descartó concurrir «en solitario o en coalición» y el BOE de 3 de noviembre confirma que no aparece entre las listas proclamadas. Las dos bases históricas son <strong>22.675 votos</strong> en generales de 2023 y <strong>48.931 votos definitivos</strong> en autonómicas de 2026: son electorados y convocatorias distintos.</p>
+        <h3 className="mt-6 text-xl font-bold">Comportamiento declarado en encuestas</h3>
+        <p className="mt-3">El CIS 3550 pregunta por el voto autonómico, el recuerdo de generales y una elección general hipotética. Permite estudiar respuestas de una misma persona, pero su campo terminó el 1 de abril de 2026, antes de que UPL anunciara su retirada: mide preferencias con UPL presente, no una respuesta a una papeleta sin UPL. La ponderación y el tamaño efectivo de cada subgrupo condicionan cualquier lectura.</p>
+        {study ? <UplStudyChart study={study} /> : <div className="editorial-panel mt-4 p-4" role="status" data-testid="upl-study-withheld"><p className="font-semibold">Distribución de encuesta no publicada durante la restricción vigente.</p><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-lg border border-line bg-white p-3"><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Resultado oficial · generales</p><p className="mt-1 text-2xl font-extrabold">22.675 votos</p></div><div className="rounded-lg border border-line bg-white p-3"><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Resultado oficial · autonómicas</p><p className="mt-1 text-2xl font-extrabold">48.931 votos</p></div></div><p className="mt-3 text-sm text-stone-700"><strong>Conclusión:</strong> UPL obtuvo más votos en autonómicas que en generales, pero son elecciones distintas y ese resultado no se traslada automáticamente.</p><p className="mt-2 text-sm text-stone-600">El subgrupo de recuerdo general tiene 14 casos (muestra efectiva 12,06): insuficiente. El de autonómicas tiene 82 casos (muestra efectiva 39,21) y varias categorías con menos de cinco respuestas: no se publican porcentajes puntuales. Cifras, derivados y agregados permanecen fuera de HTML, JSON y paquetes JavaScript.</p></div>}
+        <h3 className="mt-6 text-xl font-bold">Tendencias observadas y modelos publicados</h3>
+        <p className="mt-3">La serie histórica describe resultados, no personas. Para noviembre, el trabajo de SyM para La Nueva Crónica publicó el 15 de noviembre un cruce por recuerdo de voto, pero no un cruce específico del electorado UPL: incluye a UPL dentro de «Otros». Las proyecciones de RTVE y El País usan medias de encuestas y modelos provinciales con etiquetas como «probable», «en juego» o «en el aire»; no publican transferencias individuales desde UPL y no sustituyen una estimación verificada.</p>
+        <details id="encuestas" className="advanced-fold mt-6"><summary>Encuestas: cobertura investigada y restricción de difusión</summary><div className="leon-note" role="status"><strong>Datos de sondeos no disponibles.</strong> Durante la restricción del 24 al 28/11/2026 no se reproducen cifras ni derivados en HTML, JSON o calculadoras. No existe desbloqueo automático por fecha.</div><p className="text-sm">Se verificaron el postelectoral autonómico del CIS, su cuestionario y ficha técnica, la publicación provincial de SyM/La Nueva Crónica, el modelo provincial de DatosRTVE y el modelo electoral de El País. Un sondeo municipal no describe la provincia; una estimación nacional o autonómica no equivale a entrevistas en León.</p><p className="mt-3 text-sm">La investigación no constituye un inventario exhaustivo de todas las hemerotecas. Las fichas, documentos y búsquedas permanecen en el informe interno, fuera de los archivos públicos. No se ha validado una transferencia individual UPL ni una predicción electoral propia.</p><a className="mt-4 inline-block text-sm text-accent underline" href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#a69">LOREG · artículo 69.7 ↗</a></details>
+        <h3 className="mt-6 text-xl font-bold">Explora supuestos, no predicciones</h3>
+        <UplScenarioExplorer province={province} candidates={data.candidates.rows} onScenario={setUplScenario} />
+        <details className="advanced-fold mt-4"><summary>Las candidaturas reales de 2026: Frente Amplio y todas las listas</summary><p className="mt-4 text-sm"><strong>Frente Amplio (FA)</strong> es una coalición electoral proclamada al Congreso en León y la encabeza <strong>Rubén Estévez Miguel</strong>. No es la candidatura jurídica de Sumar en 2023 ni se le asignan automáticamente sus votos. Podemos, Proyecto Alantre y PREPAL son listas propias; UPL no concurre.</p><div className="overflow-auto"><table className="analysis-table"><caption>Congreso · León · BOE de 3 noviembre de 2026 · {data.candidate_details.length} listas proclamadas</caption><thead><tr><th>Candidatura</th><th>Cabeza de lista</th></tr></thead><tbody>{data.candidate_details.map(c => <tr key={c.label}><th>{c.label}</th><td>{c.leader}</td></tr>)}</tbody></table></div><p className="text-xs text-stone-500">La candidatura no proclamada se excluye. Las candidaturas al Senado no se usan para el simulador del Congreso.</p></details>
       </div>
     </section>
 
@@ -133,7 +140,7 @@ export default function LeonSpecial({ data, province }: { data: SpecialData; pro
       </div>
       <div id="laboratorio" className="leon-story leon-substory">
         <StoryHeading number="06" title="Simula otros repartos" question="¿Qué cambia si modificas una cantidad de votos?">Empieza con 2023, cambia una cantidad y mira qué pasa con los cuatro diputados. O construye desde cero una hipótesis con las listas reales de 2026. No se rellena con encuestas ni con transferencias supuestas.</StoryHeading>
-        <LeonSimulator province={province} candidates={data.candidates.rows} />
+        <LeonSimulator province={province} candidates={data.candidates.rows} scenario={uplScenario} />
       </div>
     </section>
 

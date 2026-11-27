@@ -9,6 +9,7 @@ export const MAIN_NAV = [
   { href: "/participacion", label: "Participación" },
   { href: "/historico", label: "Historia electoral" },
   { href: "/leon", label: "Especial León" },
+  { href: "/porra-29n", label: "Porra 29N" },
 ];
 
 export default function SiteNav() {
