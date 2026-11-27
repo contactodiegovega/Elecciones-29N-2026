@@ -4,7 +4,7 @@ import path from "node:path";
 import Porra29N from "@/components/Porra29N";
 import { PorraEditorialSchema, type PorraEditorial } from "@/lib/porra-editorial";
 
-// Página local de la porra; no publica datos ni resultados.
+// Página local de la porra; no publica datos ni resultados. Revisión local 29N.
 
 export const metadata: Metadata = {
   title: "Porra electoral 29N — El Último Diputado",
