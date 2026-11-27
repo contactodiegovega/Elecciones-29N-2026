@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function PorraPage() {
-  const allowEditorialIntervals = process.env.ELECTIONS_INTERNAL_REVIEW === "1" || process.env.NODE_ENV === "development";
+  const localReview = process.env.LOCAL_REVIEW === "1" && !process.env.VERCEL && !process.env.NETLIFY && !process.env.PUBLIC_RELEASE;
+  const allowEditorialIntervals = process.env.ELECTIONS_INTERNAL_REVIEW === "1" || process.env.NODE_ENV === "development" || localReview;
   const editorial: PorraEditorial | null = allowEditorialIntervals
-    ? PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "../config/porra_editorial_reference.json"), "utf8")))
+    ? PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "lib/porra_editorial_reference.json"), "utf8")))
     : null;
   return <Porra29N editorial={editorial} />;
 }
