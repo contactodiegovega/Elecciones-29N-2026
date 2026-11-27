@@ -11,6 +11,9 @@ if (process.env.VERCEL || process.env.NETLIFY || process.env.PUBLIC_RELEASE) {
 }
 
 const nextConfig: NextConfig = {
+  // With output:export, Next uses a custom distDir as the static export folder.
+  // Preserve a previous review export while checking the special locally.
+  distDir: process.env.NEXT_EXPORT_DIR || ".next",
   output: "export",
   images: { unoptimized: true },
   outputFileTracingRoot: path.join(__dirname),

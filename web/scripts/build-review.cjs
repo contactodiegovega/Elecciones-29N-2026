@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 
 const WEB = path.resolve(__dirname, '..');
 const STAGE = path.join(WEB, '.review-build');
-const SAFE_DATA = ['meta', 'territories', 'results_national', 'turnout', 'colors', 'taxonomy', 'demography'];
+const SAFE_DATA = ['meta', 'territories', 'results_national', 'turnout', 'colors', 'taxonomy', 'demography', 'leon_special', 'demographic_history'];
 const WITHHELD_ROUTES = ['encuestas', 'campana', 'simulador', 'laboratorio-ml', 'metodologia', 'metodologia/modelos'];
 const message = 'Revisión limitada: encuestas, derivados y modelos no se incluyen en esta compilación. Publicación pública pendiente de autorización y evidencias.';
 

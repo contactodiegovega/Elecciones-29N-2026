@@ -1,4 +1,4 @@
-# El Último Escaño
+# El Último Diputado
 
 ¿Cómo se decidió el último diputado de tu provincia y qué pasaría si cambiaran los votos?
 
@@ -19,20 +19,22 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-Cuatro secciones principales: **Inicio**, **Provincias**, **¿Qué pasaría si…?** y **Aprende más**.
+Seis secciones principales: **Inicio**, **Provincias**, **Participación**, **Historia electoral**, **Demografía** y **Más análisis**.
 La calculadora está directamente en `/`, sin pasos intermedios. Para compartir León:
 `http://localhost:3000/?province=24`. La asignación oficial de 2026 (RD 806/2026)
 se distingue del reparto histórico de 2023. El nuevo motor provincial reproduce las
 52 circunscripciones y los 350 escaños oficiales con candidaturas originales.
 
 La portada incluye D’Hondt en tres pasos, sincronizado con la provincia seleccionada.
-`/que-pasaria-si` distingue cambios históricos observados (noviembre de 2019 → julio
-de 2023) y simulaciones ilustrativas de 0,5, 1 y 2 puntos del voto válido. Las tarjetas
-no se eligen por alcanzar un escaño: los mínimos quedan en la calculadora avanzada.
-No expresa pronósticos ni recomendaciones.
+`/participacion` reúne la serie 1977–2023, el mapa provincial, la abstención y la
+comparación de electores y votantes. `/historico` abre con PP y PSOE; `/demografia`
+separa población, envejecimiento y análisis complementarios. `/territorio` conecta
+el atlas histórico con la provincia y su calculadora. La ruta antigua
+`/que-pasaria-si` lleva a la calculadora, conservando `province`; sus tarjetas
+automáticas se han retirado. El motor D’Hondt y sus tests se conservan.
 
-El histórico, la participación, la demografía, los modelos y
-la metodología se agrupan como recursos secundarios en «Aprende más». El registro de experimentos se
+Los modelos, el catálogo y la metodología se organizan en «Más análisis» (`/analisis`).
+El registro de experimentos se
 encuentra en `/metodologia/modelos`. Los datasets y el pipeline científico se conservan.
 Los antiguos JSON de sondeos y el laboratorio nacional se conservan fuera de la
 superficie pública, en `web/archive/`. Las rutas de sondeos y predicción están retiradas.
@@ -40,6 +42,9 @@ Detalles de las rutas, fuentes y comprobaciones: [web/README.md](web/README.md).
 Informe del rediseño, ejemplos y capturas: [docs/REDESIGN_SCENARIOS.md](docs/REDESIGN_SCENARIOS.md).
 Método vigente de escenarios, correspondencias históricas y límites:
 [docs/CONTEXTUAL_SCENARIOS.md](docs/CONTEXTUAL_SCENARIOS.md).
+
+Reorganización vigente, fuentes, rutas, tests y revisión local:
+[docs/NAVIGATION_DATA_REPORT.md](docs/NAVIGATION_DATA_REPORT.md).
 
 Configuración de Vercel, arquitectura, requisitos de compilación y pasos de
 GitHub: [docs/VERCEL.md](docs/VERCEL.md).

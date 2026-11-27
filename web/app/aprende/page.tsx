@@ -13,7 +13,7 @@ const sections = [
 
 export default function Aprende() {
   return <div className="mx-auto max-w-4xl space-y-9">
-    <section><p className="eyebrow">Una guía breve</p><h1 className="mt-2 text-4xl font-bold">Aprende más</h1><p className="mt-3 text-lg text-stone-600">Las claves para interpretar los diputados y los escenarios.</p><Link className="mt-4 inline-block text-sm font-semibold text-accent underline" href="/#dhondt">D’Hondt en tres pasos, con un ejemplo real →</Link></section>
+    <section><p className="eyebrow">Una guía breve</p><h1 className="mt-2 text-4xl font-bold">Cómo se reparten los diputados</h1><p className="mt-3 text-lg text-stone-600">Las claves para interpretar el reparto provincial.</p><Link className="mt-4 inline-block text-sm font-semibold text-accent underline" href="/#dhondt">D’Hondt en tres pasos, con un ejemplo real →</Link></section>
     <section className="border-t border-line pt-7"><h2 className="text-2xl font-bold">¿Por qué importa la provincia?</h2><p className="mt-3 text-sm leading-relaxed text-stone-600">No hay un único reparto nacional. Cada provincia tiene sus diputados y su propio reparto. Un porcentaje nacional no dice cuántos diputados obtiene una candidatura en una provincia.</p><p className="mt-3 text-sm leading-relaxed text-stone-600">La barrera legal es el 3 % de los votos válidos de esa circunscripción: el blanco cuenta; el nulo no. En Ceuta y Melilla, que eligen un diputado, gana la candidatura más votada.</p><Link className="mt-3 inline-block text-sm text-accent underline" href="/provincias">Consultar la asignación provincial →</Link></section>
     <section className="border-t border-line pt-7"><h2 className="mb-4 text-2xl font-bold">Preguntas frecuentes</h2>
       {[

@@ -7,7 +7,7 @@ export default function Metodologia() {
       <SectionTitle
         kicker="Transparencia"
         title="Metodología: cómo se hacen los datos"
-        desc="Cómo se construyó El Último Escaño, qué mide cada cifra y cómo se reproduce. Todo dato procede de un artefacto versionado; ningún hueco se rellena a ojo."
+        desc="Cómo se construyó El Último Diputado, qué mide cada cifra y cómo se reproduce. Todo dato procede de un artefacto versionado; ningún hueco se rellena a ojo."
         sources={["Datos abiertos", "Pipeline por fases", "Tests automáticos"]}
       />
 

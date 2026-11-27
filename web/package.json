@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "npm run check:data",
-    "check:data": "node scripts/withdraw-public.cjs && node scripts/check-data.cjs",
+    "check:data": "node scripts/withdraw-public.cjs && node scripts/check-data.cjs && node scripts/audit-leon.cjs",
     "prepare:data": "node scripts/prepare-data.cjs && node scripts/withdraw-public.cjs",
     "build": "next build",
     "build:review": "node scripts/build-review.cjs",

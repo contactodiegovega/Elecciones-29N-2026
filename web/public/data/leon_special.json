@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "as_of": "2026-11-27",
+  "geography_level": "province",
+  "province_code": "24",
+  "general": [
+    {
+      "date": "2019-11-10",
+      "seats": 4,
+      "rows": [
+        {
+          "p": "24",
+          "label": "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE",
+          "party": "PSOE",
+          "v": 87896,
+          "s": 2,
+          "share": 33.81
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO POPULAR - PP",
+          "party": "PP",
+          "v": 74672,
+          "s": 1,
+          "share": 28.723
+        },
+        {
+          "p": "24",
+          "label": "VOX - VOX",
+          "party": "VOX",
+          "v": 40884,
+          "s": 1,
+          "share": 15.726
+        },
+        {
+          "p": "24",
+          "label": "UNIDAS PODEMOS - PODEMOS-IU",
+          "party": "IU",
+          "v": 27478,
+          "s": 0,
+          "share": 10.57
+        },
+        {
+          "p": "24",
+          "label": "CIUDADANOS-PARTIDO DE LA CIUDADANÍA - Cs",
+          "party": "CS",
+          "v": 16731,
+          "s": 0,
+          "share": 6.436
+        },
+        {
+          "p": "24",
+          "label": "UNIÓN DEL PUEBLO LEONÉS - UPL",
+          "party": null,
+          "v": 9588,
+          "s": 0,
+          "share": 3.688
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO ANIMALISTA CONTRA EL MALTRATO ANIMAL - PACMA",
+          "party": "PACMA",
+          "v": 1505,
+          "s": 0,
+          "share": 0.579
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA - PCTE",
+          "party": null,
+          "v": 379,
+          "s": 0,
+          "share": 0.146
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO REGIONALISTA DEL PAÍS LEONÉS - PREPAL",
+          "party": null,
+          "v": 341,
+          "s": 0,
+          "share": 0.131
+        },
+        {
+          "p": "24",
+          "label": "POR UN MUNDO MÁS JUSTO - PUM+J",
+          "party": null,
+          "v": 317,
+          "s": 0,
+          "share": 0.122
+        },
+        {
+          "p": "24",
+          "label": "RECORTES CERO-GRUPO VERDE-PARTIDO CASTELLANO-TIERRA COMUNERA - RECORTES CERO-GV-PCAS-TC",
+          "party": null,
+          "v": 178,
+          "s": 0,
+          "share": 0.068
+        }
+      ],
+      "provenance": {
+        "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18147",
+        "source_type": "official_final",
+        "data_as_of": "2019-11-10",
+        "published_at": "2019-12-18",
+        "geography_level": "province",
+        "election_type": "congress",
+        "verified_at": "2026-11-27"
+      }
+    },
+    {
+      "date": "2023-07-23",
+      "seats": 4,
+      "rows": [
+        {
+          "p": "24",
+          "label": "PARTIDO POPULAR - PP",
+          "party": "PP",
+          "v": 101605,
+          "s": 2,
+          "share": 37.128
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO SOCIALISTA OBRERO ESPAÑOL - PSOE",
+          "party": "PSOE",
+          "v": 92578,
+          "s": 2,
+          "share": 33.829
+        },
+        {
+          "p": "24",
+          "label": "VOX - VOX",
+          "party": "VOX",
+          "v": 35451,
+          "s": 0,
+          "share": 12.954
+        },
+        {
+          "p": "24",
+          "label": "UNIÓN DEL PUEBLO LEONÉS - U.P.L.",
+          "party": null,
+          "v": 22675,
+          "s": 0,
+          "share": 8.286
+        },
+        {
+          "p": "24",
+          "label": "SUMAR - SUMAR",
+          "party": "SUMAR",
+          "v": 18577,
+          "s": 0,
+          "share": 6.788
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE - PACMA",
+          "party": "PACMA",
+          "v": 895,
+          "s": 0,
+          "share": 0.327
+        },
+        {
+          "p": "24",
+          "label": "FRENTE OBRERO - FO",
+          "party": null,
+          "v": 541,
+          "s": 0,
+          "share": 0.198
+        },
+        {
+          "p": "24",
+          "label": "ESPAÑA VACIADA - ESPAÑA VACIADA",
+          "party": null,
+          "v": 486,
+          "s": 0,
+          "share": 0.178
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA - PCTE",
+          "party": null,
+          "v": 319,
+          "s": 0,
+          "share": 0.117
+        },
+        {
+          "p": "24",
+          "label": "PARTIDO REGIONALISTA DEL PAÍS LEONÉS - PREPAL",
+          "party": null,
+          "v": 309,
+          "s": 0,
+          "share": 0.113
+        },
+        {
+          "p": "24",
+          "label": "POR UN MUNDO MÁS JUSTO - PUM+J",
+          "party": null,
+          "v": 155,
+          "s": 0,
+          "share": 0.057
+        },
+        {
+          "p": "24",
+          "label": "RECORTES CERO - RECORTES CERO",
+          "party": null,
+          "v": 72,
+          "s": 0,
+          "share": 0.026
+        }
+      ],
+      "provenance": {
+        "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-18907",
+        "source_type": "official_final",
+        "data_as_of": "2023-07-23",
+        "published_at": "2023-09-01",
+        "geography_level": "province",
+        "election_type": "congress",
+        "verified_at": "2026-11-27"
+      }
+    }
+  ],
+  "regional": [
+    {
+      "date": "2019-05-26",
+      "seats": 13,
+      "rows": [
+        {
+          "label": "P.S.O.E.",
+          "v": 92283,
+          "s": 6,
+          "share": 35.3
+        },
+        {
+          "label": "PP",
+          "v": 71514,
+          "s": 4,
+          "share": 27.3
+        },
+        {
+          "label": "Cs",
+          "v": 28750,
+          "s": 1,
+          "share": 11.0
+        },
+        {
+          "label": "U.P.L.",
+          "v": 26705,
+          "s": 1,
+          "share": 10.2
+        },
+        {
+          "label": "PODEMOS - EQUO",
+          "v": 14387,
+          "s": 1,
+          "share": 5.5
+        },
+        {
+          "label": "VOX",
+          "v": 11034,
+          "s": 0,
+          "share": 4.2
+        },
+        {
+          "label": "IU-ANTICAPITALISTAS-PCAS/TC-ALTER",
+          "v": 4315,
+          "s": 0,
+          "share": 1.7
+        },
+        {
+          "label": "C. Bierzo",
+          "v": 3732,
+          "s": 0,
+          "share": 1.4
+        },
+        {
+          "label": "P.R.B.",
+          "v": 1603,
+          "s": 0,
+          "share": 0.6
+        },
+        {
+          "label": "PACMA",
+          "v": 1543,
+          "s": 0,
+          "share": 0.6
+        },
+        {
+          "label": "USE BIERZO",
+          "v": 1259,
+          "s": 0,
+          "share": 0.5
+        },
+        {
+          "label": "PREPAL",
+          "v": 548,
+          "s": 0,
+          "share": 0.2
+        },
+        {
+          "label": "CRA",
+          "v": 408,
+          "s": 0,
+          "share": 0.2
+        },
+        {
+          "label": "PCTE",
+          "v": 326,
+          "s": 0,
+          "share": 0.1
+        },
+        {
+          "label": "UNIÓN REGIONALISTA",
+          "v": 158,
+          "s": 0,
+          "share": 0.1
+        },
+        {
+          "label": "CONTIGO",
+          "v": 149,
+          "s": 0,
+          "share": 0.1
+        },
+        {
+          "label": "CCD",
+          "v": 65,
+          "s": 0,
+          "share": 0.0
+        }
+      ],
+      "provenance": {
+        "source_url": "https://resultados-elecciones.rtve.es/autonomicas/2026/castilla-y-leon/leon/",
+        "source_type": "secondary_official_feed",
+        "data_as_of": "2019",
+        "published_at": null,
+        "geography_level": "province",
+        "election_type": "regional",
+        "verified_at": "2026-11-27",
+        "note": "Histórico de RTVE, fuente Junta; porcentajes publicados redondeados. No se ha certificado aquí su carácter definitivo."
+      }
+    },
+    {
+      "date": "2022-02-13",
+      "seats": 13,
+      "rows": [
+        {
+          "label": "PSOE",
+          "v": 64342,
+          "s": 4,
+          "share": 28.5
+        },
+        {
+          "label": "PP",
+          "v": 56462,
+          "s": 4,
+          "share": 25.0
+        },
+        {
+          "label": "UPL",
+          "v": 48144,
+          "s": 3,
+          "share": 21.3
+        },
+        {
+          "label": "VOX",
+          "v": 34789,
+          "s": 2,
+          "share": 15.4
+        },
+        {
+          "label": "PODEMOS-IU-AV",
+          "v": 11329,
+          "s": 0,
+          "share": 5.0
+        },
+        {
+          "label": "Cs",
+          "v": 4973,
+          "s": 0,
+          "share": 2.2
+        },
+        {
+          "label": "C.Bierzo - BEX",
+          "v": 2521,
+          "s": 0,
+          "share": 1.1
+        },
+        {
+          "label": "PACMA",
+          "v": 1063,
+          "s": 0,
+          "share": 0.5
+        },
+        {
+          "label": "PREPAL",
+          "v": 373,
+          "s": 0,
+          "share": 0.2
+        },
+        {
+          "label": "PCTE",
+          "v": 298,
+          "s": 0,
+          "share": 0.1
+        },
+        {
+          "label": "PCAS-TC-Recortes Cero",
+          "v": 110,
+          "s": 0,
+          "share": 0.0
+        }
+      ],
+      "provenance": {
+        "source_url": "https://resultados-elecciones.rtve.es/autonomicas/2026/castilla-y-leon/leon/",
+        "source_type": "secondary_official_feed",
+        "data_as_of": "2022",
+        "published_at": null,
+        "geography_level": "province",
+        "election_type": "regional",
+        "verified_at": "2026-11-27",
+        "note": "Histórico de RTVE, fuente Junta; porcentajes publicados redondeados. No se ha certificado aquí su carácter definitivo."
+      }
+    },
+    {
+      "date": "2026-03-15",
+      "seats": 13,
+      "rows": [
+        {
+          "label": "PP",
+          "v": 65991,
+          "s": 4,
+          "share": 28.050003825522186
+        },
+        {
+          "label": "PSOE",
+          "v": 66742,
+          "s": 4,
+          "share": 28.369222398857445
+        },
+        {
+          "label": "VOX",
+          "v": 38785,
+          "s": 2,
+          "share": 16.48587532198145
+        },
+        {
+          "label": "UPL",
+          "v": 48931,
+          "s": 3,
+          "share": 20.79851399716061
+        },
+        {
+          "label": "IU-MS-VQ",
+          "v": 3057,
+          "s": 0,
+          "share": 1.2994023684232898
+        },
+        {
+          "label": "SALF",
+          "v": 2650,
+          "s": 0,
+          "share": 1.1264037541124363
+        },
+        {
+          "label": "PODEMOS – AV",
+          "v": 1702,
+          "s": 0,
+          "share": 0.723448750754478
+        },
+        {
+          "label": "PACMA",
+          "v": 805,
+          "s": 0,
+          "share": 0.34217170643792877
+        },
+        {
+          "label": "ESCAÑOS EN BLANCO",
+          "v": 520,
+          "s": 0,
+          "share": 0.2210301706182894
+        },
+        {
+          "label": "Cs",
+          "v": 319,
+          "s": 0,
+          "share": 0.13559350851391214
+        },
+        {
+          "label": "NUEVECYL",
+          "v": 233,
+          "s": 0,
+          "share": 0.09903851875781045
+        },
+        {
+          "label": "PCAS-TC",
+          "v": 48,
+          "s": 0,
+          "share": 0.02040278498014979
+        },
+        {
+          "label": "C. Bierzo",
+          "v": 1992,
+          "s": 0,
+          "share": 0.8467155766762163
+        },
+        {
+          "label": "PCTE",
+          "v": 410,
+          "s": 0,
+          "share": 0.1742737883721128
+        },
+        {
+          "label": "P. ALANTRE",
+          "v": 391,
+          "s": 0,
+          "share": 0.16619768598413684
+        },
+        {
+          "label": "PREPAL",
+          "v": 254,
+          "s": 0,
+          "share": 0.10796473718662598
+        }
+      ],
+      "provenance": {
+        "source_url": "https://bocyl.jcyl.es/boletines/2026/04/29/pdf/BOCYL-D-29042026-80-13.pdf",
+        "source_type": "official_final",
+        "data_as_of": "2026-03-15",
+        "published_at": "2026-04-29",
+        "geography_level": "province",
+        "election_type": "regional",
+        "verified_at": "2026-11-27",
+        "corrections": [
+          "https://bocyl.jcyl.es/boletines/2026/06/08/pdf/BOCYL-D-08062026-108-27.pdf",
+          "https://bocyl.jcyl.es/boletines/2026/06/11/pdf/BOCYL-D-11062026-111-18.pdf"
+        ],
+        "denominator": "235262 votos válidos, incluido blanco"
+      }
+    }
+  ],
+  "candidates": {
+    "rows": [
+      "PARTIDO SOCIALISTA OBRERO ESPAÑOL (PSOE)",
+      "FRENTE OBRERO (FO)",
+      "PARTIDO ANIMALISTA CON EL MEDIO AMBIENTE (PACMA)",
+      "SE ACABÓ LA FIESTA (SALF)",
+      "PROYECTO ALANTRE (P. ALANTRE)",
+      "VOX (VOX)",
+      "PARTIDO REGIONALISTA DEL PAIS LEONES (PREPAL)",
+      "PARTIDO COMUNISTA DE LOS TRABAJADORES DE ESPAÑA (PCTE)",
+      "PODEMOS (PODEMOS)",
+      "PARTIDO POPULAR (PP)",
+      "Frente Amplio (FA)",
+      "ESCAÑOS EN BLANCO PARA DEJAR ESCAÑOS VACÍOS (ESCAÑOS EN BLANCO)"
+    ],
+    "provenance": {
+      "source_url": "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-23103",
+      "source_type": "official_candidates",
+      "data_as_of": "2026-11-29",
+      "published_at": "2026-11-03",
+      "geography_level": "province",
+      "election_type": "congress",
+      "verified_at": "2026-11-27"
+    }
+  },
+  "population": {
+    "padron": [
+      {
+        "year": 2000,
+        "value": 502155,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2000-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2001,
+        "value": 499517,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2001-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2002,
+        "value": 496655,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2002-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2003,
+        "value": 495998,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2003-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2004,
+        "value": 492720,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2004-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2005,
+        "value": 495902,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2005-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2006,
+        "value": 498223,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2006-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2007,
+        "value": 497387,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2007-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2008,
+        "value": 500200,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2008-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2009,
+        "value": 500169,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2009-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2010,
+        "value": 499284,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2010-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2011,
+        "value": 497799,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2011-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2012,
+        "value": 494451,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2012-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2013,
+        "value": 489752,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2013-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2014,
+        "value": 484694,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2014-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2015,
+        "value": 479395,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2015-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2016,
+        "value": 473604,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2016-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2017,
+        "value": 468316,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2017-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2018,
+        "value": 463746,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2018-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2019,
+        "value": 460001,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2019-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2020,
+        "value": 456439,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2020-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      },
+      {
+        "year": 2021,
+        "value": 451706,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
+          "source_type": "official_padron",
+          "data_as_of": "2021-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27"
+        }
+      }
+    ],
+    "annual": [
+      {
+        "year": 2021,
+        "value": 452435,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+          "source_type": "official_annual_census",
+          "data_as_of": "2021-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27",
+          "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+        }
+      },
+      {
+        "year": 2022,
+        "value": 449270,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+          "source_type": "official_annual_census",
+          "data_as_of": "2022-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27",
+          "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+        }
+      },
+      {
+        "year": 2023,
+        "value": 448573,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+          "source_type": "official_annual_census",
+          "data_as_of": "2023-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27",
+          "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+        }
+      },
+      {
+        "year": 2024,
+        "value": 447802,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+          "source_type": "official_annual_census",
+          "data_as_of": "2024-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27",
+          "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+        }
+      },
+      {
+        "year": 2025,
+        "value": 448030,
+        "provenance": {
+          "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+          "source_type": "official_annual_census",
+          "data_as_of": "2025-01-01",
+          "published_at": null,
+          "geography_level": "province",
+          "election_type": "not_applicable",
+          "verified_at": "2026-11-27",
+          "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+        }
+      }
+    ],
+    "ages": [
+      {
+        "label": "0–17 años",
+        "value": 54965
+      },
+      {
+        "label": "18–29 años",
+        "value": 45872
+      },
+      {
+        "label": "30–44 años",
+        "value": 72609
+      },
+      {
+        "label": "45–64 años",
+        "value": 142828
+      },
+      {
+        "label": "65 años o más",
+        "value": 131756
+      }
+    ],
+    "age_provenance": {
+      "source_url": "https://www.ine.es/jaxiT3/Tabla.htm?t=67217",
+      "source_type": "official_annual_census",
+      "data_as_of": "2025-01-01",
+      "published_at": null,
+      "geography_level": "province",
+      "election_type": "not_applicable",
+      "verified_at": "2026-11-27",
+      "note": "Snapshot del pipeline existente; fecha original de descarga en el catálogo de fase 4."
+    },
+    "recent": {
+      "value": 451799,
+      "provenance": {
+        "source_url": "https://ileon.eldiario.es/actualidad/poblacion-provincia-leon-vuelve-superar-450-000-habitantes-gracias-aumento-extranjeros_1_13659327.html",
+        "source_type": "secondary_ecp",
+        "data_as_of": "2026-10-01",
+        "published_at": "2026-11-13",
+        "geography_level": "province",
+        "election_type": "not_applicable",
+        "verified_at": "2026-11-27",
+        "note": "ECP atribuida al INE por iLeón/EFE; no extracción primaria. Serie separada, revisión de noviembre."
+      }
+    }
+  },
+  "census": {
+    "total": 425983,
+    "spain": 370903,
+    "abroad": 55080,
+    "provenance": {
+      "source_url": "https://www.ine.es/dyngs/Prensa/es/EG2026.htm",
+      "source_type": "official_electoral_census",
+      "data_as_of": "2026-11-29",
+      "published_at": "2026-10-09",
+      "geography_level": "province",
+      "election_type": "congress",
+      "verified_at": "2026-11-27"
+    }
+  },
+  "upl_decision": {
+    "provenance": {
+      "source_url": "https://www.europapress.es/castilla-y-leon/noticia-upl-descarta-concurrir-elecciones-generales-centrar-esfuerzos-municipales-20261013214723.html",
+      "source_type": "news_agency",
+      "data_as_of": "2026-10-13",
+      "published_at": "2026-10-13",
+      "geography_level": "province",
+      "election_type": "congress",
+      "verified_at": "2026-11-27"
+    }
+  },
+  "notes": [
+    "No se fusionan coaliciones ni elecciones de distinto tipo.",
+    "Generales: porcentajes sobre candidaturas, como el dataset existente; autonómicas 2026: sobre válidos; históricos RTVE: porcentaje publicado.",
+    "UPL 2026 definitiva: 48931. RTVE provisional al 99,8 %: 48709. No se mezclan ambos recuentos.",
+    "UPL: gris neutro heredado del registro, sin atribución de color corporativo verificado."
+  ]
+}

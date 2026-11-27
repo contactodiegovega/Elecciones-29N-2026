@@ -1,0 +1,44 @@
+{
+  "visibility": "internal_only_not_for_web_import",
+  "verified_at": "2026-11-27",
+  "verification_method": "Lectura directa con webfetch de las dos publicaciones. El capturador requests recibió HTTP 403; no hay snapshot HTML local de esos dos artículos.",
+  "provincial": {
+    "source_url": "https://www.lanuevacronica.com/actualidad/pp-se-distancia-psoe-cuarto-diputado-por-leon-quedaria-en-aire_206538_102.html",
+    "source_type": "primary_published_poll",
+    "data_as_of": "2026-10-16",
+    "published_at": "2026-11-15",
+    "geography_level": "province",
+    "election_type": "congress",
+    "pollster": "SyM Consulting",
+    "publisher": "La Nueva Crónica",
+    "fieldwork_start": "2026-10-06",
+    "fieldwork_end": "2026-10-16",
+    "sample_size": 1020,
+    "mode": "telephone",
+    "sampling": "Aleatorio estratificado por sexo, edad y población, según ficha publicada",
+    "declared_error_pp": 3.06,
+    "declared_confidence_pct": 95.45,
+    "estimates_pct": {"PP": 38.72, "PSOE": 25.91, "VOX": 15.53, "PODEMOS": 10.26, "Otros": 8.96},
+    "license": "Copyright del editor; no consta autorización de republicación",
+    "limitations": ["Sin cuestionario completo ni microdatos", "Sin validación independiente de ponderaciones o tratamiento de indecisos", "El campo atraviesa la decisión de UPL de no concurrir el 13 de octubre", "Otros incluye respuestas sobre UPL; no asignable a una candidatura ausente", "No se validan escenarios propios de escaños"]
+  },
+  "municipal": {
+    "source_url": "https://www.lanuevacronica.com/actualidad/solo-diez-contiene-en-municipales-debacle-psoe-en-generales_206541_102.html",
+    "source_type": "primary_published_poll",
+    "data_as_of": "2026-10-16",
+    "published_at": "2026-11-15",
+    "geography_level": "municipality",
+    "election_type": "municipal",
+    "sample_size": 707,
+    "measure": "direct_vote_intention",
+    "use_as_provincial_congress_poll": false
+  },
+  "additional_search": [
+    {"url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026", "result": "Página actual de hemeroteca consultada; no se recorrieron sus diez páginas. No permite afirmar exhaustividad."},
+    {"url": "https://symconsulting.com/", "result": "Respuesta sin contenido útil para verificar otros estudios provinciales."}
+  ],
+  "verified_provincial_polls": 1,
+  "coverage_is_exhaustive": false,
+  "public_export_enabled": false,
+  "automatic_date_unlock": false
+}

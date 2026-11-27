@@ -12,6 +12,13 @@ import {
 } from "@/lib/data";
 import { axisX, axisY, gridBase, tooltipBase } from "@/lib/chart";
 import { fmtDate, fmtInt, fmtPct, partyColor } from "@/lib/utils";
+import ProvincePicker from "@/components/ProvincePicker";
+import ProvinceLinks from "@/components/ProvinceLinks";
+import provinces from "@/public/data/provinces/index.json";
+import { electionLabel, provincialResults } from "@/lib/analysis";
+import { analyzeLastSeat, shortCandidacy } from "@/lib/last-seat";
+import { provincialInset } from "@/lib/map-geometry";
+import knownMeta from "@/public/data/meta.json";
 
 type Metric = "turnout" | "share" | "abstention";
 const MAP = "spain-provinces";
@@ -24,10 +31,10 @@ function PageInner() {
   const [colors, setColors] = useState<ColorEntry[]>([]);
   const [geo, setGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [turnout, setTurnout] = useState<TurnoutRow[]>([]);
-  const [election, setElection] = useState(sp.get("election") ?? "2023-07-23");
-  const [metric, setMetric] = useState<Metric>((sp.get("metric") as Metric) ?? "turnout");
+  const [election, setElection] = useState(knownMeta.elections.includes(sp.get("election")??"") ? sp.get("election")! : "2023-07-23");
+  const [metric, setMetric] = useState<Metric>(["turnout","share","abstention"].includes(sp.get("metric")??"") ? sp.get("metric") as Metric : "turnout");
   const [party, setParty] = useState(sp.get("party") ?? "PP");
-  const [prov, setProv] = useState<string | null>(sp.get("province"));
+  const [prov, setProv] = useState<string | null>(provinces.some(p=>p.code===sp.get("province"))?sp.get("province"):"24");
   const [rows, setRows] = useState<LabelRow[] | null>(null);
   const [rowsElection, setRowsElection] = useState<string | null>(null);
   const [history, setHistory] = useState<Map<string, LabelRow[]> | null>(null);
@@ -42,7 +49,7 @@ function PageInner() {
         if (!alive) return;
         setMeta(m); setTerr(t); setColors(c); setGeo(g); setTurnout(tr);
         try {
-          echarts.registerMap(MAP, g as unknown as Parameters<typeof echarts.registerMap>[1]);
+          echarts.registerMap(MAP, provincialInset(g) as unknown as Parameters<typeof echarts.registerMap>[1]);
           setMapReady(true);
         } catch (e) {
           setErr(`No se pudo registrar la geometría provincial: ${String(e)}`);
@@ -61,14 +68,14 @@ function PageInner() {
   }, [election]);
 
   useEffect(() => {
-    if (!prov || history) return;
+    if (!prov || history || !meta) return;
     let alive = true;
     const targets = meta?.elections ?? [];
     Promise.all(targets.map(async (e) => [e, await loadLabels(e)] as const))
       .then((entries) => {
         if (!alive) return;
         const m = new Map<string, LabelRow[]>();
-        for (const [e, list] of entries) m.set(e, list.filter((r) => r.p === prov));
+        for (const [e, list] of entries) m.set(e, list);
         setHistory(m);
       })
       .catch(() => { /* la ficha sigue funcionando sin serie histórica */ });
@@ -122,7 +129,7 @@ function PageInner() {
     if (!currentRows) return ["PP", "PSOE", "VOX", "SUMAR"];
     const totals = new Map<string, number>();
     for (const r of currentRows) if (r.party) totals.set(r.party, (totals.get(r.party) ?? 0) + r.v);
-    return [...totals.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p).slice(0, 20);
+    return [...totals.entries()].sort((a, b) => b[1] - a[1]).map(([p]) => p);
   }, [currentRows]);
 
   const sync = (patch: Record<string, string | null>) => {
@@ -172,28 +179,30 @@ function PageInner() {
     },
     series: [{
       type: "map", map: MAP, roam: true, zoom: 1.05,
+      layoutCenter: ["50%", "44%"], layoutSize: "94%",
       nameProperty: "province_code",
       selectedMode: "single",
       label: { show: false },
-      emphasis: { label: { show: true, fontSize: 10, color: "#14213d" }, itemStyle: { areaColor: "#fbbf24" } },
-      select: { itemStyle: { areaColor: "#f59e0b" }, label: { show: true, fontSize: 10 } },
+      emphasis: { label: { show: true, fontSize: 10, color: "#14213d", formatter: (p:{name:string})=>nameOf(p.name) }, itemStyle: { areaColor: "#fbbf24" } },
+      select: { itemStyle: { areaColor: "#f59e0b" }, label: { show: false } },
       data: prov ? data.map((d) => ({ ...d, selected: d.name === prov })) : data,
       itemStyle: { borderColor: "#ffffff", borderWidth: 0.6 },
     }],
   };
 
-  const detailRows = prov && currentRows ? currentRows.filter((r) => r.p === prov).sort((a, b) => b.v - a.v) : null;
+  const detailRows = prov && currentRows ? provincialResults(currentRows,prov) : null;
   const detailTurnout = prov ? turnoutMap.get(prov) : undefined;
+  const lastSeat = detailRows?.length && detailTurnout ? analyzeLastSeat(detailRows,detailRows.reduce((n,r)=>n+r.s,0),detailTurnout.votos_blancos) : null;
 
   const provHistory = prov && history ? meta.elections
     .map((e) => {
-      const list = history.get(e) ?? [];
+      const list = provincialResults(history.get(e) ?? [],prov);
       const total = list.reduce((a, r) => a + r.v, 0);
       const pv = list.filter((r) => r.party === party).reduce((a, r) => a + r.v, 0);
       const t = turnout.find((x) => x.election_date === e && x.province_code === prov);
       return {
         election: e,
-        share: total ? (pv / total) * 100 : null,
+        share: total && list.some(r=>r.party===party) ? (pv / total) * 100 : null,
         seats: list.filter((r) => r.party === party).reduce((a, r) => a + r.s, 0),
         turnout: t?.turnout_rate ?? null,
       };
@@ -203,7 +212,7 @@ function PageInner() {
     grid: { ...gridBase, top: 30 },
     tooltip: { ...tooltipBase, trigger: "axis", valueFormatter: (v: number | null) => v == null ? "sin dato" : `${v.toFixed(2)} %` },
     legend: { bottom: 0, textStyle: { color: "#57534e", fontSize: 11 } },
-    xAxis: { type: "category", data: provHistory.map((d) => d.election.slice(2, 4)), ...axisX },
+    xAxis: { type: "category", data: provHistory.map((d) => electionLabel(d.election)), ...axisX },
     yAxis: { type: "value", ...axisY, name: "%" },
     series: [
       {
@@ -222,12 +231,13 @@ function PageInner() {
   return (
     <div className="space-y-6">
       <SectionTitle
-        kicker="Archivo · Mapa provincial"
-        title="Territorio: explora una provincia"
-        desc="Mapa navegable por elección y métrica. Haz clic en una provincia para abrir su ficha completa, incluidas las candidaturas minoritarias. Las islas se representan agregadas en su provincia."
+        kicker="Provincias · Atlas histórico 1977–2023"
+        title="La historia electoral de tu provincia"
+        desc="Elige una elección y una provincia: consulta sus votos, participación, abstención y último diputado. La calculadora de 2023 sigue a un clic, sin perder la provincia seleccionada."
         updated={meta.generated_at?.slice(0, 10)}
         sources={["Interior", "Eurostat GISCO (geometría)", "INE"]}
       />
+      <div className="editorial-panel p-4"><ProvincePicker provinces={provinces} selected={prov??"24"} onSelect={selectProvince} label="Provincia del atlas histórico"/>{prov&&<ProvinceLinks code={prov} election={election}/>}</div>
 
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-white p-3">
         <label className="text-sm">Elección:
@@ -261,13 +271,13 @@ function PageInner() {
               const p = params as { name?: string };
               if (p.name && nameOf(p.name) !== p.name) selectProvince(p.name);
             } }} />
-          <Provenance items={["Geometría: Eurostat GISCO NUTS 2021 ©EuroGeographics", "Interior (resultados y censo)", "Haz clic en el mapa o en la tabla para abrir la ficha"]} />
+          <Provenance items={["Geometría: Eurostat GISCO NUTS 2021 ©EuroGeographics; Canarias desplazada a la misma escala", "Interior (resultados y censo)", "Haz clic en el mapa o en la tabla para abrir la ficha"]} />
         </Card>
 
         <div className="space-y-3">
           <StatCard label="Provincias" value={terr.length} hint="Circunscripciones del Congreso" />
-          <StatCard label="Media de la métrica" value={values.length ? fmtPct(values.reduce((a, b) => a + b, 0) / values.length, 1) : "—"}
-            hint={`${values.length} provincias con dato`} />
+           <StatCard label="Media simple provincial" value={values.length ? fmtPct(values.reduce((a, b) => a + b, 0) / values.length, 1) : "—"}
+             hint={`${values.length} provincias; no es el porcentaje nacional`} />
           <StatCard label="Máximo" value={values.length ? `${fmtPct(Math.max(...values), 1)}` : "—"}
             hint={values.length ? nameOf([...shown.entries()].sort((a, b) => b[1] - a[1])[0][0]) : undefined} />
           <StatCard label="Mínimo" value={values.length ? `${fmtPct(Math.min(...values), 1)}` : "—"}
@@ -325,9 +335,10 @@ function PageInner() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <StatCard label="Censo" value={detailTurnout ? fmtInt(detailTurnout.electores) : "—"} hint="Electores" />
             <StatCard label="Participación" value={detailTurnout?.turnout_rate != null ? fmtPct(detailTurnout.turnout_rate, 1) : "—"} hint={detailTurnout ? `${fmtInt(detailTurnout.votantes)} votantes` : undefined} />
-            <StatCard label="Voto nulo" value={detailTurnout?.null_rate != null ? fmtPct(detailTurnout.null_rate, 2) : "—"} hint="Sobre votantes" />
-            <StatCard label="Voto blanco" value={detailTurnout?.blank_on_valid_rate != null ? fmtPct(detailTurnout.blank_on_valid_rate, 2) : "—"} hint="Sobre válidos" />
+            <StatCard label="Abstención" value={detailTurnout?.abstention_rate != null ? fmtPct(detailTurnout.abstention_rate, 2) : "—"} hint="Sobre el censo electoral" />
+            <StatCard label="Votantes" value={detailTurnout ? fmtInt(detailTurnout.votantes) : "—"} hint="Incluye votos blancos y nulos" />
           </div>
+          {lastSeat?.last&&<Card title={`Último diputado adjudicado · ${electionLabel(election)}`} subtitle="Reconstrucción matemática con los votos de la elección seleccionada."><p className="text-xl font-bold">{shortCandidacy(lastSeat.last.label)} · {fmtInt(lastSeat.last.votes)} ÷ {lastSeat.last.divisor}</p><p className="mt-2 text-sm text-stone-600">{lastSeat.matchesOfficial?"El reparto calculado coincide con los escaños oficiales.":"El reparto calculado requiere revisión frente al registro histórico."} {lastSeat.drawRequired?"Hay un empate pendiente de sorteo; no se atribuye certeza a su orden.":""}</p><ProvinceLinks code={prov} election={election}/></Card>}
 
           {provOption && (
             <Card title={`Evolución en ${nameOf(prov)}`} subtitle={`Cuota de ${party} y participación, ${meta.elections[0].slice(0, 4)}–${meta.elections[meta.elections.length - 1].slice(0, 4)}`}>

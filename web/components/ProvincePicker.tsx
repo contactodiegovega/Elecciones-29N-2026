@@ -4,8 +4,8 @@ import type { ProvinceIndex } from "@/lib/province";
 
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-export default function ProvincePicker({ provinces, selected, onSelect }: {
-  provinces: ProvinceIndex[]; selected: string; onSelect: (code: string) => void;
+export default function ProvincePicker({ provinces, selected, onSelect, label = "Tu provincia, tu último escaño" }: {
+  provinces: ProvinceIndex[]; selected: string; onSelect: (code: string) => void; label?: string;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -14,7 +14,7 @@ export default function ProvincePicker({ provinces, selected, onSelect }: {
   const options = [...provinces].sort((a, b) => a.name.localeCompare(b.name, "es")).filter(p => normalize(`${p.name} ${p.code}`).includes(normalize(query)));
   const choose = (code: string) => { onSelect(code); setOpen(false); setQuery(""); };
   return <div className="province-picker" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-    <label htmlFor={id} className="eyebrow">Tu provincia, tu último escaño</label>
+    <label htmlFor={id} className="eyebrow">{label}</label>
     <div className="relative mt-2">
       <span aria-hidden="true" className="pointer-events-none absolute left-4 top-3.5 text-xl text-accent">⌕</span>
       <input id={id} role="combobox" autoComplete="off" aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list"

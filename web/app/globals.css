@@ -55,6 +55,23 @@ section[id] { scroll-margin-top: 6rem; }
 @keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .scenario-tabs { display: flex; flex-wrap: wrap; }
 
+/* Public-facing analysis navigation and a shared, readable data hierarchy. */
+.history-discovery { margin-top: 2.5rem; padding: 2.5rem 0; border-top: 1px solid #d6d3d1; }
+.discovery-card { display: block; border: 1px solid #d6d3d1; border-radius: 1rem; background: #fff; padding: 1.4rem; transition: border-color .15s; }
+.discovery-card:hover { border-color: #0f766e; }
+.analysis-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid #e7e5e4; border-radius: 1rem; }
+.analysis-controls > label { display: grid; gap: .5rem; font-size: .85rem; font-weight: 600; min-width: 0; flex: 1 1 220px; }
+.analysis-controls select { width: 100%; padding: .65rem; font-weight: 400; }
+.province-context-links { display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; margin-top: 1.2rem; font-size: .8rem; color: #0f766e; }
+.province-context-links a { text-decoration: underline; text-underline-offset: 3px; }
+.analysis-table { width: 100%; margin: 1rem 0; font-size: .8rem; text-align: right; }
+.analysis-table caption { text-align: left; margin: .7rem 0; font-weight: 600; }
+.analysis-table th, .analysis-table td { border-bottom: 1px solid #e7e5e4; padding: .6rem; white-space: nowrap; }
+.analysis-table th:first-child { text-align: left; }
+.analysis-table tbody th { font-weight: 500; }
+main > div, main section, main article { min-width: 0; }
+@media (max-width: 640px) { .analysis-controls { gap: .8rem; } .analysis-controls > label { flex-basis: 100%; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -107,4 +124,55 @@ input[type="checkbox"] {
   main {
     max-width: none !important;
   }
+}
+/* León: a self-contained editorial story, sharing the existing site palette. */
+.leon-special { max-width: 1060px; margin: 0 auto; }
+.leon-hero { padding: clamp(1.5rem, 5vw, 4rem); border: 1px solid #d6d3d1; border-radius: 1.5rem; background: linear-gradient(130deg, #f0fdfa, #fafaf9 70%); }
+.leon-hero h1 { max-width: 850px; margin-top: 1rem; font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; }
+.leon-deck { max-width: 730px; margin-top: 1.5rem; font-size: 1.15rem; line-height: 1.8; color: #57534e; }
+.leon-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.leon-facts strong { display: block; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.3; font-weight: 800; color: #115e59; }
+.leon-facts span { display: block; margin-top: .4rem; font-size: .85rem; color: #57534e; }
+.leon-index { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding: 1.5rem .25rem; border-bottom: 1px solid #d6d3d1; font-size: .85rem; }
+.leon-index a { text-decoration: underline; text-underline-offset: 4px; }
+.leon-story { padding: 3.5rem 0; border-bottom: 1px solid #d6d3d1; scroll-margin-top: 110px; }
+.leon-story h2 { margin: .6rem 0 1rem; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 750; line-height: 1.2; letter-spacing: -.025em; }
+.leon-story p { line-height: 1.75; }
+.leon-intro { max-width: 780px; color: #57534e; font-size: 1.08rem; margin-bottom: 1.8rem; }
+.leon-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; }
+.leon-chart { min-width: 0; border: 1px solid #e7e5e4; border-radius: 1rem; padding: 1.5rem; background: #fff; }
+.leon-bar-track { height: .7rem; margin: .5rem 0; border-radius: 3px; background: #f5f5f4; overflow: hidden; }
+.leon-bar-track > div { height: 100%; border-radius: 3px; }
+.leon-source { margin-top: 1.2rem; font-size: .78rem; color: #57534e; }
+.leon-source summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
+.leon-table { width: 100%; border-collapse: collapse; margin: .8rem 0; text-align: right; }
+.leon-table caption { text-align: left; margin-bottom: .6rem; font-weight: 650; }
+.leon-table td, .leon-table th { padding: .55rem .3rem; border-bottom: 1px solid #e7e5e4; }
+.leon-table th:first-child { text-align: left; overflow-wrap: anywhere; }
+.leon-table tbody th { font-weight: 500; }
+.leon-note { margin: 1.5rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid #0f766e; background: #f0fdfa; font-size: .9rem; line-height: 1.8; }
+.leon-pullquote { margin: 1.5rem 0; font-size: clamp(1.5rem,3vw,2rem); font-weight: 700; max-width: 780px; letter-spacing: -.02em; }
+.leon-big { margin: .7rem 0; font-size: clamp(2rem,4vw,2.8rem); font-weight: 800; letter-spacing: -.03em; }
+.leon-age-stack { display:flex; height:2rem; overflow:hidden; border-radius:.4rem; margin:1.3rem 0; gap:2px; }
+.leon-age-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; font-size:.8rem; }
+.leon-age-legend strong, .leon-age-legend span { display:block; }
+.leon-quotients { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+.leon-quotients li { background:white; border:1px solid #e7e5e4; border-top:4px solid; padding:1.2rem; border-radius:.6rem; }
+.leon-quotients span { display:block; font-size:.8rem; }
+.leon-quotients strong { display:block; margin-top:.7rem; font-size:1.4rem; }
+.leon-lab { padding:1.2rem; border:1px solid #d6d3d1; border-radius:1rem; background:white; }
+.leon-lab > summary { font-weight:700; cursor:pointer; padding:.4rem; }
+.leon-home-link { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-left:3px solid #0f766e; background:#f0fdfa; border-radius:.6rem; padding:1rem 1.3rem; }
+.leon-home-link strong, .leon-home-link span > span { display:block; }
+.leon-home-link strong { margin:.25rem 0; }
+.leon-home-link span > span:last-child { color:#57534e; font-size:.85rem; }
+@media (max-width: 640px) {
+  .leon-two { grid-template-columns: minmax(0,1fr); }
+  .leon-facts { grid-template-columns: minmax(0,1fr); gap:1rem; }
+  .leon-facts > div { display:flex; align-items:center; gap:1rem; }
+  .leon-facts strong { min-width:7.5rem; }
+  .leon-story { padding:2.5rem 0; scroll-margin-top:140px; }
+  .leon-chart { padding:1.1rem; }
+  .leon-quotients { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .leon-lab { padding:.7rem; }
 }

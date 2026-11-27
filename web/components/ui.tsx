@@ -61,13 +61,14 @@ export function ErrorBox({ message }: { message: string }) {
   );
 }
 
-export function SectionTitle({ kicker, title, desc, updated, sources }: {
-  kicker: string; title: string; desc?: string; updated?: string; sources?: string[];
+export function SectionTitle({ kicker, title, desc, updated, sources, level = 1 }: {
+  kicker: string; title: string; desc?: string; updated?: string; sources?: string[]; level?: 1 | 2;
 }) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <header className="mb-6 border-b border-line pb-5">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{kicker}</p>
-      <h1 className="mt-1 font-serif text-3xl leading-tight text-ink md:text-4xl">{title}</h1>
+      <Heading className="mt-1 font-serif text-3xl leading-tight text-ink md:text-4xl">{title}</Heading>
       {desc && <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-stone-600">{desc}</p>}
       {(updated || sources) && (
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">

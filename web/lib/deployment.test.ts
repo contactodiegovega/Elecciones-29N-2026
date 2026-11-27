@@ -7,7 +7,11 @@ import { describe, expect, it } from "vitest";
 const require = createRequire(import.meta.url);
 const { checkData, phaseAt, validatePublication } = require("../scripts/check-data.cjs");
 const calendar = require("../../config/campaign.json");
-const status = require("../public/data/publication_status.json");
+const committedStatus = require("../public/data/publication_status.json");
+// Calendar boundary cases use a fixed campaign fixture, not today's live artifact.
+const status = { ...committedStatus, now_madrid: "2026-11-16T12:00:00+01:00", today_madrid: "2026-11-16",
+  phase: "campaign", polls_visible: true, poll_derived_visible: true,
+  simulator_poll_baseline_visible: true, restricted: false };
 const authorized = {
   public_release_authorized: true,
   cache_withdrawal_verified: true,
@@ -17,6 +21,9 @@ const authorized = {
 describe("despliegue estático sin Python", () => {
   it("incluye los recursos usados por la web y los repartos de 350 escaños", () => {
     expect(() => checkData()).not.toThrow();
+  });
+  it("el snapshot público es coherente para su propia fecha de referencia", () => {
+    expect(() => validatePublication({ policy: {}, calendar, status: committedStatus, today: committedStatus.today_madrid, release: false })).not.toThrow();
   });
   it("rechaza un checkout sin datos públicos en vez de generar datos de relleno", () => {
     const empty = mkdtempSync(join(tmpdir(), "electoral-deploy-"));

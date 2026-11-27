@@ -4,6 +4,7 @@ import * as echarts from "echarts/core";
 import EChart from "./EChart";
 import { loadGeo } from "@/lib/data";
 import type { SimulatorProvince } from "@/lib/types";
+import { provincialInset } from "@/lib/map-geometry";
 
 export default function ProvinceMap({ provinces, selected, onSelect, height = 440 }: {
   provinces: Pick<SimulatorProvince, "province_code" | "province_name" | "seats" | "seats_2023" | "seats_2026">[]; selected?: string; onSelect: (code: string) => void; height?: number;
@@ -13,16 +14,7 @@ export default function ProvinceMap({ provinces, selected, onSelect, height = 44
   useEffect(() => {
     let alive = true;
     loadGeo().then(g => {
-      // Display-only inset: keep the source geometry intact and translate Canary
-      // islands together, preserving their relative positions and their scale.
-      const inset: GeoJSON.FeatureCollection = { ...g, features: g.features.map(f => {
-        if (!["35", "38"].includes(f.properties?.province_code)) return f;
-        const translate = (ring: GeoJSON.Position[]) => ring.map(([x, y]) => [x + 7, y + 6]);
-        const geometry = f.geometry.type === "MultiPolygon"
-          ? { ...f.geometry, coordinates: f.geometry.coordinates.map(p => p.map(translate)) }
-          : f.geometry.type === "Polygon" ? { ...f.geometry, coordinates: f.geometry.coordinates.map(translate) } : f.geometry;
-        return { ...f, geometry };
-      }) };
+      const inset = provincialInset(g);
       echarts.registerMap("29n-seats", inset as unknown as Parameters<typeof echarts.registerMap>[1]);
       if (alive) setReady(true);
     }).catch(() => { if (alive) setError(true); });

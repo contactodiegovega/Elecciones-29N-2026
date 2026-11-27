@@ -1,0 +1,102 @@
+[
+  {
+    "id": "boe_2023",
+    "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-18907",
+    "retrieved_at": "2026-11-27",
+    "sha256": "8684b6bb506154b91370d5abec2202e07cb057937d3b4529f04b0061c58bf654",
+    "file": "data\\raw\\leon_special\\boe_2023.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "boe_2019",
+    "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2019-18147",
+    "retrieved_at": "2026-11-27",
+    "sha256": "a9d2905276abab287f4c51d995bbac9783c2b42f4e24f40749b3eea49ca57b80",
+    "file": "data\\raw\\leon_special\\boe_2019.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "candidates",
+    "source_url": "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-23103",
+    "retrieved_at": "2026-11-27",
+    "sha256": "9671debce5fd96524edf53a7b3ce0c887d1c31df269186a315e9af5514c2bcb3",
+    "file": "data\\raw\\leon_special\\candidates.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "census",
+    "source_url": "https://www.ine.es/dyngs/Prensa/es/EG2026.htm",
+    "retrieved_at": "2026-11-27",
+    "sha256": "1b3e01acb7e9868d1a014e9276697cc72bbfb6288a8990b09e7028f5508ed237",
+    "file": "data\\raw\\leon_special\\census.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "regional",
+    "source_url": "https://resultados-elecciones.rtve.es/autonomicas/2026/castilla-y-leon/leon/",
+    "retrieved_at": "2026-11-27",
+    "sha256": "449dec932d287b8d93bb8187dd82f02894b849f021bcf1fdf8e3235eef00110c",
+    "file": "data\\raw\\leon_special\\regional.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "regional_act",
+    "source_url": "https://bocyl.jcyl.es/boletines/2026/04/29/pdf/BOCYL-D-29042026-80-13.pdf",
+    "retrieved_at": "2026-11-27",
+    "sha256": "8e9097e48551c2812904a586824c6699058a090cd8846d032a6dda4e0df1354d",
+    "file": "data\\raw\\leon_special\\regional_act.pdf",
+    "status": "retrieved"
+  },
+  {
+    "id": "regional_correction1",
+    "source_url": "https://bocyl.jcyl.es/boletines/2026/06/08/pdf/BOCYL-D-08062026-108-27.pdf",
+    "retrieved_at": "2026-11-27",
+    "sha256": "a81bce3db88945374539328f7fd4d3abc329597fa045934b15e968403e2bac2c",
+    "file": "data\\raw\\leon_special\\regional_correction1.pdf",
+    "status": "retrieved"
+  },
+  {
+    "id": "regional_correction2",
+    "source_url": "https://bocyl.jcyl.es/boletines/2026/06/11/pdf/BOCYL-D-11062026-111-18.pdf",
+    "retrieved_at": "2026-11-27",
+    "sha256": "162f5eba54fd555e96eb0492bfffee10ffe3424fd6d4ca7e15935cc0a51b59bb",
+    "file": "data\\raw\\leon_special\\regional_correction2.pdf",
+    "status": "retrieved"
+  },
+  {
+    "id": "upl",
+    "source_url": "https://www.europapress.es/castilla-y-leon/noticia-upl-descarta-concurrir-elecciones-generales-centrar-esfuerzos-municipales-20261013214723.html",
+    "retrieved_at": "2026-11-27",
+    "sha256": "66ece5e2f34022f092e57c5d9ff5c32d895a60bc253d3437074b5625b00371a6",
+    "file": "data\\raw\\leon_special\\upl.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "population_news",
+    "source_url": "https://ileon.eldiario.es/actualidad/poblacion-provincia-leon-vuelve-superar-450-000-habitantes-gracias-aumento-extranjeros_1_13659327.html",
+    "retrieved_at": "2026-11-27",
+    "sha256": "a0d9923cec78cc79cf248ddafdde199fffcee754b318761cc825d9b7e5e5a036",
+    "file": "data\\raw\\leon_special\\population_news.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "loreg",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672",
+    "retrieved_at": "2026-11-27",
+    "sha256": "8b68f6bc02cafec634d542bfb324f4b560648272a64d54b49c7e612fae9463dd",
+    "file": "data\\raw\\leon_special\\loreg.html",
+    "status": "retrieved"
+  },
+  {
+    "id": "poll_provincial",
+    "source_url": "https://www.lanuevacronica.com/actualidad/pp-se-distancia-psoe-cuarto-diputado-por-leon-quedaria-en-aire_206538_102.html",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/actualidad/pp-se-distancia-psoe-cuarto-diputado-por-leon-quedaria-en-aire_206538_102.html"
+  },
+  {
+    "id": "poll_municipal",
+    "source_url": "https://www.lanuevacronica.com/actualidad/solo-diez-contiene-en-municipales-debacle-psoe-en-generales_206541_102.html",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/actualidad/solo-diez-contiene-en-municipales-debacle-psoe-en-generales_206541_102.html"
+  }
+]

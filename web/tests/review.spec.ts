@@ -9,14 +9,15 @@ test("revisión: calculadora histórica y mapa operativos", async ({ page }) => 
   await page.getByRole("combobox", { name: "Candidatura para votos mínimos" }).selectOption("VOX - VOX");
   await expect(page.getByTestId("minimum-votes")).toContainText("10.839");
   await page.goto("/provincias");
+  await page.getByRole("button",{name:/Elegir en el mapa/}).click();
   await expect(page.getByTestId("mapa-provincias").locator("canvas")).toBeVisible();
   await page.getByRole("button", { name: "Seleccionar Ceuta", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ceuta", exact: true })).toBeVisible();
   await page.goto("/ultimo-escano?province=11");
   await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province", "11");
   await page.goto("/que-pasaria-si");
-  await expect(page.getByTestId("scenario-card")).toHaveCount(2);
-  await expect(page.getByTestId("scenario-card").first()).toContainText("Cambio histórico observado");
+  await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province","24");
+  await expect(page.getByTestId("scenario-card")).toHaveCount(0);
 });
 
 test("no se sirven encuestas, derivados ni modelos por URL directa o heredada", async ({ page, request }) => {

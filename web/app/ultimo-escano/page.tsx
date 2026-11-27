@@ -1,1 +1,1 @@
-export { default } from "@/components/LegacyProvinceRoute";
+export { default } from "../tu-provincia/page";

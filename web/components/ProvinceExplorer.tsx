@@ -9,7 +9,7 @@ import { addVotes, analyzeLastSeat, DEFAULT_PROVINCE, minimumAdditionalVotes, sh
 import { useProvinceUrl } from "@/lib/use-province-url";
 import { fmtDec, fmtInt, fmtPct } from "@/lib/utils";
 import DhondtLesson from "./DhondtLesson";
-import Link from "next/link";
+import ProvinceLinks from "./ProvinceLinks";
 
 const ProvinceMap = dynamic(() => import("./ProvinceMap"), { ssr: false, loading: () => <Loading what="el mapa" /> });
 const BOE2023 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-18907";
@@ -109,7 +109,8 @@ function ProvinceAnalysis({ data }: { data: ProvinceData }) {
       </details>
     </section>
 
-    <DhondtLesson data={data} /><Link className="scenario-invitation" href={`/que-pasaria-si?province=${data.code}`}><span><span className="eyebrow">Sigue explorando</span><strong className="mt-2 block text-2xl">¿Qué pasaría si…?</strong><span className="mt-2 block text-sm text-stone-600">Cambios históricos observados y ejercicios ilustrativos con los votos de {data.name}.</span></span><span aria-hidden="true" className="text-3xl">→</span></Link>
+    <DhondtLesson data={data} />
+    <section className="editorial-panel p-5"><p className="eyebrow">Sigue los datos de {data.name}</p><h2 className="mt-2 text-xl font-bold">Su participación y su historia, en el mismo recorrido</h2><ProvinceLinks code={data.code}/></section>
 
     <section className="sensitivity-section" aria-label="Votos mínimos adicionales">
       <div><p className="eyebrow">La sensibilidad del reparto</p><h2 className="mt-1 text-xl font-bold">¿Cuántos votos más cambiarían un diputado?</h2></div>

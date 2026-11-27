@@ -1,5 +1,6 @@
 """Local-only preview of Next's static export, including clean URLs."""
 import argparse
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -8,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 parser = argparse.ArgumentParser()
 parser.add_argument("--port", type=int, default=4173)
 args = parser.parse_args()
-root = Path(__file__).resolve().parents[1] / "out"
+root = Path(__file__).resolve().parents[1] / os.environ.get("PREVIEW_DIRECTORY", "out")
 if not (root / "index.html").exists():
     raise SystemExit("Falta out/index.html. Ejecuta npm run build antes de preview.")
 

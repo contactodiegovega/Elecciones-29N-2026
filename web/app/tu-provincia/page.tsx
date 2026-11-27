@@ -1,1 +1,2 @@
-export { default } from "@/components/LegacyProvinceRoute";
+import LegacyProvinceRoute from "@/components/LegacyProvinceRoute";
+export default function LegacyProvincePage() { return <LegacyProvinceRoute />; }

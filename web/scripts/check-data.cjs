@@ -7,7 +7,7 @@ const PUBLIC = path.join(ROOT, 'web/public');
 const REQUIRED = [
   'meta', 'territories', 'results_national', 'turnout', 'colors', 'taxonomy',
   'demography', 'ml', 'model_registry', 'oos_map', 'simulator',
-  'publication_status', 'ml_gate',
+  'publication_status', 'ml_gate', 'demographic_history',
 ];
 
 function readJSON(file) {

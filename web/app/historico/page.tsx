@@ -11,9 +11,12 @@ import {
 } from "@/lib/data";
 import { axisX, axisY, gridBase, legendBase, tooltipBase } from "@/lib/chart";
 import { fmtDate, fmtInt, fmtPct, fmtPp, partyColor } from "@/lib/utils";
+import Link from "next/link";
+import { electionLabel } from "@/lib/analysis";
+import provinces from "@/public/data/provinces/index.json";
 
-type Metric = "cuota" | "escanos" | "votos";
-const DEFAULT = ["PP", "PSOE", "VOX", "SUMAR"];
+type Metric = "cuota" | "escanos" | "votos" | "participacion";
+const DEFAULT = ["PP", "PSOE"];
 
 export default function Historico() {
   const [meta, setMeta] = useState<Meta | null>(null);
@@ -26,7 +29,9 @@ export default function Historico() {
   const [eB, setEB] = useState("2023-07-23");
   const [rowsA, setRowsA] = useState<LabelRow[] | null>(null);
   const [rowsB, setRowsB] = useState<LabelRow[] | null>(null);
+  const [loadedPair, setLoadedPair] = useState("");
   const [q, setQ] = useState("");
+  const [allChanges, setAllChanges] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,7 +43,7 @@ export default function Historico() {
   useEffect(() => {
     let alive = true;
     Promise.all([loadLabels(eA), loadLabels(eB)])
-      .then(([a, b]) => { if (alive) { setRowsA(a); setRowsB(b); } })
+      .then(([a, b]) => { if (alive) { setRowsA(a); setRowsB(b); setLoadedPair(`${eA}/${eB}`); } })
       .catch((e) => { if (alive) { setErr(String(e)); } });
     return () => { alive = false; };
   }, [eA, eB]);
@@ -67,7 +72,7 @@ export default function Historico() {
   }, [turnout]);
 
   const changes = useMemo(() => {
-    if (!rowsA || !rowsB) return null;
+    if (!rowsA || !rowsB || loadedPair !== `${eA}/${eB}`) return null;
     const agg = (rows: LabelRow[]) => {
       const m = new Map<string, { v: number; s: number }>();
       for (const r of rows) {
@@ -94,15 +99,15 @@ export default function Historico() {
         comparable: Boolean(a && b) && !k.startsWith("SIN MAPEAR"),
       };
     }).sort((x, y) => y.shareB - x.shareB);
-  }, [rowsA, rowsB]);
+  }, [rowsA, rowsB, loadedPair, eA, eB]);
 
   const tableB = useMemo(() => {
-    if (!rowsB) return [];
+    if (!rowsB || loadedPair !== `${eA}/${eB}`) return [];
     const term = q.trim().toLowerCase();
     return [...rowsB]
       .filter((r) => !term || r.label.toLowerCase().includes(term) || (r.party ?? "").toLowerCase().includes(term))
       .sort((a, b) => b.v - a.v);
-  }, [rowsB, q]);
+  }, [rowsB, q, loadedPair, eA, eB]);
 
   if (err) return <ErrorBox message={err} />;
   if (!meta || !nat) return <Loading what="series históricas" />;
@@ -126,7 +131,7 @@ export default function Historico() {
         : metric === "votos" ? `${v.toFixed(2)} M votos` : metric === "cuota" ? `${v.toFixed(2)} %` : `${v} escaños`,
     },
     legend: { ...legendBase },
-    xAxis: { type: "category", data: nat.map((e) => e.election.slice(2, 4)), ...axisX },
+    xAxis: { type: "category", data: nat.map((e) => electionLabel(e.election)), ...axisX },
     yAxis: {
       type: "value", ...axisY,
       name: metric === "votos" ? "millones" : metric === "cuota" ? "%" : "escaños",
@@ -143,7 +148,7 @@ export default function Historico() {
     grid: { ...gridBase, top: 40 },
     tooltip: { ...tooltipBase, trigger: "axis", valueFormatter: (v: number) => `${v.toFixed(2)} %` },
     legend: { ...legendBase },
-    xAxis: { type: "category", data: nationalTurnout.map((r) => r.election.slice(2, 4)), ...axisX },
+    xAxis: { type: "category", data: nationalTurnout.map((r) => electionLabel(r.election)), ...axisX },
     yAxis: { type: "value", ...axisY, name: "%", nameTextStyle: { color: "#78716c", fontSize: 11 } },
     series: [
       {
@@ -187,32 +192,33 @@ export default function Historico() {
     <div className="space-y-6">
       <SectionTitle
         kicker="Resultados · 1977–2023"
-        title="Resultados elección a elección"
-        desc="Voto absoluto, cuota, escaños y participación por elección. Las series por partido usan el mapeo versionado; la tabla conserva todas las etiquetas originales. Alianza Popular no se cuenta como PP."
-        updated={meta.generated_at?.slice(0, 10)}
+        title="Cómo ha cambiado el voto en España"
+        desc="Sigue la evolución de PP y PSOE, cambia entre porcentaje, votos o escaños y consulta las demás candidaturas. Cada punto es una elección general; no una predicción. Alianza Popular se mantiene separada del PP."
+        updated={last.election}
         sources={["Ministerio del Interior", "INE (censo)", "Mapeo versionado de etiquetas"]}
       />
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label="Elecciones" value={nat.length} hint={`${first.election.slice(0, 4)} → ${last.election.slice(0, 4)}`} />
-        <StatCard label="Candidaturas totales" value={fmtInt(meta.counts.labels)} hint={`${fmtInt(meta.counts.mapped_labels)} mapeadas a partido`} />
-        <StatCard label="Participación media" value={fmtPct(avgTurnout, 1)} hint="Media simple de elecciones" />
+        <StatCard label="Voto PP · 2023" value={fmtPct(last.parties.find(p=>p.party_id==="PP")?.share,1)} hint="Sobre votos a candidaturas" />
+        <StatCard label="Voto PSOE · 2023" value={fmtPct(last.parties.find(p=>p.party_id==="PSOE")?.share,1)} hint="Identidad del registro; coaliciones separadas" />
         <StatCard label="Última participación" value={fmtPct(last.turnout, 1)} hint={fmtDate(last.election)} />
       </section>
 
       <Card
-        title="Resultado nacional por partido"
-        subtitle={`Métrica activa: ${metric}. Los huecos significan que la formación no se presentó o no se mapeó.`}
+        title={metric === "participacion" ? "Participación histórica" : "PP y PSOE: la evolución del voto"}
+        subtitle="Un hueco significa ausencia de votos mapeados, no un resultado de cero. Los nombres históricos y las coaliciones conservan su identidad."
         actions={
           <select value={metric} onChange={(e) => setMetric(e.target.value as Metric)} className={selectClass} aria-label="Métrica">
-            <option value="cuota">Cuota (%)</option>
+            <option value="cuota">Porcentaje de voto (%)</option>
             <option value="escanos">Escaños</option>
-            <option value="votos">Votos (millones)</option>
+            <option value="votos">Votos absolutos (millones)</option>
+            <option value="participacion">Participación histórica (%)</option>
           </select>
         }
       >
-        <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Partidos visibles">
-          {parties.slice(0, 16).map((p) => {
+        <details className="mb-4 text-sm"><summary className="cursor-pointer font-semibold">Añadir otras formaciones al gráfico</summary><div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Partidos visibles">
+          {parties.map((p) => {
             const active = sel.includes(p);
             return (
               <button key={p} type="button" onClick={() => setSel((s) => (s.includes(p) ? s.filter((x) => x !== p) : [...s, p]))}
@@ -226,21 +232,24 @@ export default function Historico() {
           <button type="button" onClick={() => setSel(DEFAULT)} className="rounded-full border border-line px-2.5 py-1 text-xs text-stone-600">
             Restablecer
           </button>
-        </div>
-        <EChart option={mainOption} height={430} ariaLabel="Evolución histórica por partido" testId="historico-series" />
+        </div></details>
+        <EChart option={metric === "participacion" ? { ...turnoutOption, series: turnoutOption.series.slice(0, 1) } : mainOption} height={400} ariaLabel="Evolución histórica por partido o participación" testId="historico-series" />
+        <details className="mt-4 text-sm"><summary className="cursor-pointer font-semibold">Ver los valores de las series</summary><div className="overflow-x-auto"><table className="analysis-table"><caption>{metric === "participacion" ? "Participación sobre censo (%)" : `Datos del gráfico · ${metric === "votos" ? "millones de votos" : metric === "escanos" ? "escaños" : "% de votos a candidaturas"}`}</caption><thead><tr><th>Elección</th>{(metric === "participacion" ? ["España"] : sel).map(p=><th key={p}>{p}</th>)}</tr></thead><tbody>{nat.map((e,i)=><tr key={e.election}><th>{electionLabel(e.election)}</th>{metric === "participacion" ? <td>{fmtPct(nationalTurnout[i]?.turnout)}</td> : sel.map(p=>{const value=valOf(e,p);return <td key={p}>{value==null?"Sin dato":metric==="escanos"?value:value.toFixed(metric==="votos"?3:2)}</td>;})}</tr>)}</tbody></table></div></details>
+        <p className="mt-3 text-sm text-stone-600">El porcentaje de voto usa los votos a candidaturas. La participación usa el censo electoral: son denominadores diferentes.</p>
+        <Link href="/participacion" className="mt-3 inline-block text-sm font-semibold text-accent underline">Comparar participación y provincias →</Link>
         <Provenance items={["Interior", "Cuota sobre votos a candidaturas", "PP desde 1989; AP se mantiene separada", "Huecos ≠ 0"]} />
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <details className="advanced-fold"><summary>Más contexto: blancos, nulos y composición del Congreso</summary><div className="mt-4 grid gap-5 lg:grid-cols-3">
         <Card title="Participación y calidad del voto" subtitle="Porcentajes sobre votantes (nulos) o válidos (blancos)" className="lg:col-span-2">
           <EChart option={turnoutOption} height={320} ariaLabel="Participación, voto nulo y voto blanco" testId="historico-turnout" />
-          <Provenance items={["Interior", "Agregado de las 52 provincias", "Las series de nulos y blancos usan escalas propias: se leen por separado"]} />
+          <Provenance items={["Interior", "Agregado de las 52 provincias", "Eje porcentual compartido; nulos sobre votantes y blancos sobre válidos"]} />
         </Card>
         <Card title={`Escaños ${last.election.slice(0, 4)}`} subtitle="Composición del Congreso">
           <EChart option={seatOption} height={320} ariaLabel="Escaños en la última elección" testId="historico-seats" />
           <Provenance items={["Interior", "350 escaños"]} />
         </Card>
-      </div>
+      </div></details>
 
       <Card title="Cambios entre dos elecciones" subtitle="Selecciona el par y compara votos, cuota y escaños. Δ pp es diferencia de puntos porcentuales.">
         <div className="mb-3 flex flex-wrap items-center gap-3">
@@ -261,9 +270,10 @@ export default function Historico() {
               escanos_a: c.seatsB, delta_escanos: c.dSeats, comparable: c.comparable,
             }))} />
           )}
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={allChanges} onChange={e=>setAllChanges(e.target.checked)}/>Incluir todas las candidaturas en la comparación</label>
         </div>
         {!changes ? <Empty what="detalle por elección" /> : (
-          <div className="overflow-auto rounded-lg border border-line">
+          <div className="max-h-[440px] overflow-auto rounded-lg border border-line">
             <table className="w-full text-sm">
               <caption className="sr-only">Cambios por partido entre las elecciones seleccionadas</caption>
               <thead className="bg-stone-50">
@@ -278,7 +288,7 @@ export default function Historico() {
                 </tr>
               </thead>
               <tbody className="tabular">
-                {changes.slice(0, 22).map((c) => (
+                {changes.filter(c=>allChanges||DEFAULT.includes(c.party)).map((c) => (
                   <tr key={c.party} className="border-b border-line">
                     <td className="p-2">{c.party}</td>
                     <td className="p-2 text-right">{fmtPct(c.shareA)}</td>
@@ -296,9 +306,9 @@ export default function Historico() {
         <Provenance items={["Interior, agregado por etiqueta", "«Perímetro distinto»: la etiqueta no existe en una de las dos elecciones"]} />
       </Card>
 
-      <Card
-        title={`Todas las candidaturas · ${eB}`}
-        subtitle={`${tableB.length} etiquetas visibles de ${rowsB?.length ?? 0}`}
+      <details className="advanced-fold"><summary>Información avanzada: todas las candidaturas y exportación</summary><div className="mt-4"><Link className="text-accent underline" href="/partidos">Abrir el catálogo de candidaturas →</Link></div><Card
+        title={`Detalle provincial de todas las candidaturas · ${eB}`}
+        subtitle={`${tableB.length} filas provinciales visibles de ${rowsB?.length ?? 0}; los porcentajes de esta tabla son provinciales.`}
         actions={
           <>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar etiqueta o partido"
@@ -310,10 +320,10 @@ export default function Historico() {
         {!rowsB ? <Empty what="detalle por etiqueta" /> : (
           <div className="max-h-[520px] overflow-auto rounded-lg border border-line">
             <table className="w-full text-sm">
-              <caption className="sr-only">Todas las candidaturas de la elección seleccionada</caption>
+              <caption className="sr-only">Candidaturas por provincia de la elección seleccionada</caption>
               <thead className="sticky top-0 bg-white">
                 <tr className="border-b border-line text-left">
-                  <th className="p-2">#</th><th className="p-2">Etiqueta original</th><th className="p-2">Partido</th>
+                  <th className="p-2">#</th><th className="p-2">Provincia</th><th className="p-2">Etiqueta original</th><th className="p-2">Partido</th>
                   <th className="p-2 text-right">Votos</th><th className="p-2 text-right">Cuota</th><th className="p-2 text-right">Escaños</th>
                 </tr>
               </thead>
@@ -321,6 +331,7 @@ export default function Historico() {
                 {tableB.map((r, i) => (
                   <tr key={`${r.p}-${r.label}`} className="border-b border-line">
                     <td className="p-2 text-stone-400">{i + 1}</td>
+                    <td className="p-2">{provinces.find(p=>p.code===r.p)?.name ?? r.p}</td>
                     <td className="p-2">{r.label}</td>
                     <td className="p-2">{r.party ?? <em className="text-stone-500">sin mapear</em>}</td>
                     <td className="p-2 text-right">{fmtInt(r.v)}</td>
@@ -332,8 +343,8 @@ export default function Historico() {
             </table>
           </div>
         )}
-        <Provenance items={[`Interior (${rowsB?.length ?? "?"} filas provinciales agregadas por etiqueta)`, "Denominador: votos a candidaturas"]} />
-      </Card>
+        <Provenance items={[`Interior (${rowsB?.length ?? "?"} celdas de candidatura y provincia)`, "Cuota sobre votos a candidaturas de esa provincia; no porcentaje nacional", "Las celdas cero del fichero nacional no acreditan concurrencia local"]} />
+      </Card></details>
     </div>
   );
 }
