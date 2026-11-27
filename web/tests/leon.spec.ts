@@ -5,7 +5,8 @@ test.afterEach(async({page})=>{expect(await page.pageErrors()).toEqual([]);});
 
 test("León: 16 generales, 12 autonómicas, resultados definitivos y censo",async({page})=>{
   await page.goto("/leon");
-  await expect(page.getByRole("heading",{level:1})).toHaveText("León: las urnas, el censo y la historia de su último diputado");
+  await expect(page.getByRole("heading",{level:1})).toHaveText("León: una provincia, dos maneras de votar");
+  for(const name of ["León, una provincia que ha cambiado","Dos urnas, dos comportamientos","¿Qué ocurre cuando UPL no se presenta?","Cuatro diputados: así funciona el reparto"])await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
   await expect(page.getByTestId("leon-history-chart").locator("canvas")).toBeVisible();
   await expect(page.getByRole("heading",{name:"¿Cómo ha cambiado la participación electoral en León?",exact:true})).toBeVisible();
   await page.getByText("Resultados completos de cada convocatoria y CSV",{exact:true}).click();
@@ -25,7 +26,7 @@ test("León: 16 generales, 12 autonómicas, resultados definitivos y censo",asyn
   await expect(page.locator("#censo")).toContainText("55.080");
   await expect(page.locator("#upl")).toContainText("48.931 votos definitivos");
   await page.getByText("Las candidaturas reales de 2026: Frente Amplio y todas las listas",{exact:true}).click();
-  await expect(page.locator("#upl")).toContainText("Rubén Estévez Miguel");
+  await expect(page.locator("#sin-upl")).toContainText("Rubén Estévez Miguel");
   await capture(page,"leon-desktop");
 });
 

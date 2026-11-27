@@ -11,7 +11,7 @@ test.afterEach(async({page})=>{expect(await page.pageErrors()).toEqual([]);});
 
 test("participación: series, dos elecciones, mapa y comparador provincial",async({page})=>{
   await page.goto("/participacion?province=24");
-  await expect(page.getByRole("heading",{level:1})).toHaveText("¿Cuántas personas van a votar?");
+  await expect(page.getByRole("heading",{level:1})).toHaveText("¿Cómo ha cambiado la participación electoral en España?");
   await expect(page.getByTestId("participacion-serie").locator("canvas")).toBeVisible();
   await expect(page.getByTestId("participacion-mapa").locator("canvas")).toBeVisible();
   const map=page.getByTestId("participacion-mapa");
@@ -75,21 +75,21 @@ test("atlas conectado: selección, abstención, último escaño y calculadora",a
   await page.getByLabel("Elección",{exact:true}).selectOption("2019-11-10");
   await expect(page.getByRole("heading",{name:"Último diputado adjudicado · 11/2019"})).toBeVisible();
   await capture(page,"navegacion-atlas-desktop");
-  await page.getByRole("link",{name:"Último diputado y calculadora · 2023",exact:true}).first().click();
+  await page.getByRole("link",{name:"Último diputado y simulador · 2023",exact:true}).first().click();
   await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province","28");
 });
 
-test("móvil: seis destinos, menú accesible y gráficos sin desbordamiento",async({page})=>{
+test("móvil: cinco destinos, menú accesible y gráficos sin desbordamiento",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("/");
   await expect(page.getByRole("main").getByRole("link",{name:/Qué pasaría/})).toHaveCount(0);
   await page.getByRole("button",{name:"Menú",exact:true}).click();
-  await expect(page.locator("#nav-principal a")).toHaveCount(6);
-  await page.getByRole("link",{name:"Participación",exact:true}).focus();
+  await expect(page.locator("#nav-principal a")).toHaveCount(5);
+  await page.locator("#nav-principal").getByRole("link",{name:"Participación",exact:true}).focus();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button",{name:"Menú",exact:true})).toBeFocused();
   await page.getByRole("button",{name:"Menú",exact:true}).click();
-  await page.getByRole("link",{name:"Participación",exact:true}).click();
+  await page.locator("#nav-principal").getByRole("link",{name:"Participación",exact:true}).click();
   await expect(page.getByRole("button",{name:"Menú",exact:true})).toHaveAttribute("aria-expanded","false");
   for(const [route,id] of [["/participacion","participacion-mapa"],["/historico","historico-series"],["/demografia","demografia-principal"],["/territorio?province=24","mapa-provincias"]]){
     await page.goto(route);

@@ -5,8 +5,8 @@ import EChart from "@/components/EChart";
 import ProvincePicker from "@/components/ProvincePicker";
 import ProvinceLinks from "@/components/ProvinceLinks";
 import { Card, CsvButton, ErrorBox, Loading, Provenance, StatCard, selectClass } from "@/components/ui";
-import { loadGeo, loadTurnout, type TurnoutRow } from "@/lib/data";
 import provinces from "@/public/data/provinces/index.json";
+import turnout from "@/public/data/turnout.json";
 import { electionLabel, nationalParticipation, turnoutPercent } from "@/lib/analysis";
 import { useProvinceUrl } from "@/lib/use-province-url";
 import { useQueryChoice } from "@/lib/use-query-choice";
@@ -15,10 +15,10 @@ import { fmtDate, fmtInt, fmtPct, fmtPp } from "@/lib/utils";
 import { provincialInset } from "@/lib/map-geometry";
 
 const MAP="participation-editorial";
+const rows=turnout;
 export default function Participacion() {
-  const [rows,setRows]=useState<TurnoutRow[]>([]);
-  const [ready,setReady]=useState(false);
-  const [error,setError]=useState("");
+  const [mapReady,setMapReady]=useState(false);
+  const [mapError,setMapError]=useState("");
   const [view,setView]=useState("rate");
   const [mapMetric,setMapMetric]=useState("turnout");
   const {code,select}=useProvinceUrl(provinces.map(p=>p.code));
@@ -28,15 +28,18 @@ export default function Participacion() {
   const [before,setBefore]=useQueryChoice("before",dates,"2019-11-10");
   useEffect(()=>{
     let alive=true;
-    Promise.all([loadTurnout(),loadGeo()]).then(([r,g])=>{
+    fetch("/maps/spain_provinces.geojson").then(async r=>{
+      if(!r.ok) throw new Error("Cartografía provincial no disponible.");
+      return r.json() as Promise<GeoJSON.FeatureCollection>;
+    }).then(g=>{
       if(!alive) return;
       echarts.registerMap(MAP,provincialInset(g) as unknown as Parameters<typeof echarts.registerMap>[1]);
-      setRows(r);setReady(true);
-    }).catch(e=>{if(alive) setError(String(e));});
+      setMapReady(true);
+    }).catch(e=>{if(alive) setMapError(String(e));});
     return ()=>{alive=false;};
   },[]);
-  if(error) return <ErrorBox message={error}/>;
-  if(!ready) return <Loading what="la historia de la participación"/>;
+  const ranked=[...national].sort((a,b)=>(b.turnout??0)-(a.turnout??0));
+  const biggestChange=national.slice(1).map((r,i)=>({date:r.election_date,delta:(r.turnout??0)-(national[i].turnout??0)})).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))[0];
   const current=national.find(r=>r.election_date===election)!;
   const previous=national.find(r=>r.election_date===before)!;
   const province=provinces.find(p=>p.code===code)!;
@@ -63,7 +66,7 @@ export default function Participacion() {
   const mapOption={tooltip:{...tooltipBase,trigger:"item",formatter:(p:{name?:string})=>{const r=table.find(r=>r.province_code===p.name);return r?`${r.name}<br/>${mapMetric==="turnout"?"Participación":"Abstención"}: ${fmtPct(mapMetric==="turnout"?r.rate:r.abstention)}<br/>${fmtInt(r.votantes)} votantes / ${fmtInt(r.electores)} electores`:"Sin dato";}},
     visualMap:{min:0,max:100,orient:"horizontal",left:"center",bottom:0,text:["100 %","0 %"],inRange:{color:["#f5f5f4","#99c7c1","#0f766e","#134e4a"]}},
     series:[{type:"map",map:MAP,nameProperty:"province_code",layoutCenter:["50%","44%"],layoutSize:"94%",roam:false,selectedMode:"single",data:table.map(r=>({name:r.province_code,value:mapMetric==="turnout"?r.rate:r.abstention,selected:r.province_code===code})),itemStyle:{borderColor:"#fff",borderWidth:.7},emphasis:{label:{show:true,formatter:(p:{name:string})=>provinces.find(t=>t.code===p.name)?.name??p.name}},select:{itemStyle:{areaColor:"#fbbf24"},label:{show:false}}}]};
-  return <div className="space-y-7"><header className="hero-editorial"><p className="eyebrow">Participación · Generales 1977–2023</p><h1 className="mt-2 text-4xl font-bold tracking-tight">¿Cuántas personas van a votar?</h1><p className="mt-3 max-w-3xl text-lg text-stone-600">La participación es la parte del censo electoral que vota. Explora cómo cambia entre elecciones y compara tu provincia con España.</p><p className="mt-3 text-xs text-stone-500">Fuente: Interior / JEC · resultados definitivos · última elección disponible: 23/07/2023. No se estima 2026.</p></header>
+  return <div className="space-y-7"><header className="hero-editorial"><p className="eyebrow">Participación · Generales 1977–2023</p><h1 className="mt-2 text-4xl font-bold tracking-tight">¿Cómo ha cambiado la participación electoral en España?</h1><p className="mt-3 max-w-3xl text-lg text-stone-600">Participación es la parte del censo que emite un voto. Mira la serie completa, compara dos elecciones y consulta el mapa provincial.</p><p className="mt-4 max-w-4xl border-l-[3px] border-accent bg-teal-50 p-4 text-sm leading-relaxed text-stone-700"><strong>Qué nos dicen los datos:</strong> la participación más alta de la serie fue {fmtPct(ranked[0].turnout,1)} en {fmtDate(ranked[0].election_date)} y la más baja, {fmtPct(ranked.at(-1)!.turnout,1)} en {fmtDate(ranked.at(-1)!.election_date)}. El mayor cambio entre convocatorias consecutivas fue {fmtPp(biggestChange.delta,1)} en {fmtDate(biggestChange.date)}. Son diferencias observadas, no causas demostradas.</p><p className="mt-3 text-xs text-stone-500">Fuente: Interior / JEC · resultados definitivos · última elección disponible: 23/07/2023. No se estima 2026.</p></header>
     <div className="analysis-controls"><label>Elección que consultas<select aria-label="Elección de participación" className={selectClass} value={election} onChange={e=>setElection(e.target.value)}>{dates.map(d=><option key={d} value={d}>{fmtDate(d)}</option>)}</select></label><label>Comparar con<select aria-label="Elección de comparación" className={selectClass} value={before} onChange={e=>setBefore(e.target.value)}>{dates.map(d=><option key={d} value={d}>{fmtDate(d)}</option>)}</select></label></div>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4"><StatCard label="Participación en España" value={fmtPct(current.turnout,1)} hint={`${fmtDate(election)} · ${fmtPp(current.turnout!-previous.turnout!,1)} frente a ${electionLabel(before)}`}/><StatCard label="Abstención" value={fmtPct(current.abstention,1)} hint={`${fmtInt(current.electores-current.votantes)} electores no votaron`}/><StatCard label="Votantes" value={fmtInt(current.votantes)} hint="Incluye votos a listas, blancos y nulos"/><StatCard label="Electores censados" value={fmtInt(current.electores)} hint="Personas con derecho a voto; no población total"/></div>
     <div className="editorial-panel p-4"><ProvincePicker provinces={provinces} selected={code} onSelect={select} label="Compara una provincia con España"/></div>
@@ -74,7 +77,7 @@ export default function Participacion() {
       <Provenance items={["Interior / JEC", "España: suma de votantes / suma del censo, no media simple de provincias", "Abstención = 100 − participación; cambios expresados en puntos porcentuales"]}/>
     </Card>
     <Card title="¿Dónde se vota más y menos?" subtitle={`${fmtDate(election)} · selecciona en el mapa o usa el buscador de provincia.`} actions={<label className="text-sm">Mapa<select className={`${selectClass} ml-2`} aria-label="Métrica del mapa de participación" value={mapMetric} onChange={e=>setMapMetric(e.target.value)}><option value="turnout">Participación</option><option value="abstention">Abstención</option></select></label>}>
-      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]"><EChart option={mapOption} height={430} ariaLabel="Mapa provincial de participación y abstención" testId="participacion-mapa" onEvents={{click:p=>{const v=p as {name?:string};if(provinces.some(t=>t.code===v.name))select(v.name!);}}}/><div className="space-y-3 self-center"><StatCard label="Mayor participación" value={table[0].name} hint={fmtPct(table[0].rate,1)}/><StatCard label="Menor participación" value={table.at(-1)!.name} hint={fmtPct(table.at(-1)!.rate,1)}/><p className="text-sm text-stone-600">El color muestra porcentajes sobre censo, no cuántas personas votaron. La escala 0–100 % es la misma en todas las elecciones.</p></div></div>
+      {mapError ? <ErrorBox message={mapError}/> : !mapReady ? <Loading what="el mapa de participación"/> : <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]"><EChart option={mapOption} height={430} ariaLabel="Mapa provincial de participación y abstención" testId="participacion-mapa" onEvents={{click:p=>{const v=p as {name?:string};if(provinces.some(t=>t.code===v.name))select(v.name!);}}}/><div className="space-y-3 self-center"><StatCard label="Mayor participación" value={table[0].name} hint={fmtPct(table[0].rate,1)}/><StatCard label="Menor participación" value={table.at(-1)!.name} hint={fmtPct(table.at(-1)!.rate,1)}/><p className="text-sm text-stone-600">El color muestra porcentajes sobre censo, no cuántas personas votaron. La escala 0–100 % es la misma en todas las elecciones.</p></div></div>}
       <ProvinceLinks code={code} election={election}/><Provenance items={["Interior, 52 circunscripciones", "Geometría: Eurostat GISCO © EuroGeographics; Canarias desplazada a la misma escala", "Datos descriptivos: no explican por sí solos las causas de la abstención"]}/>
     </Card>
     <details className="advanced-fold"><summary>Todas las provincias: cifras y cambios entre elecciones</summary><div className="mt-4"><CsvButton filename={`participacion_${before}_${election}.csv`} rows={table.map(r=>({provincia:r.name,fecha:election,participacion:r.rate,abstencion:r.abstention,delta_pp:r.delta,electores:r.electores,votantes:r.votantes}))}/><div className="max-h-[500px] overflow-auto"><table className="analysis-table"><caption>{electionLabel(election)} frente a {electionLabel(before)}</caption><thead><tr><th>Provincia</th><th>Participación</th><th>Abstención</th><th>Cambio pp</th><th>Censo</th><th>Votantes</th></tr></thead><tbody>{table.map(r=><tr key={r.province_code}><th><button className="text-accent underline" onClick={()=>select(r.province_code)}>{r.name}</button></th><td>{fmtPct(r.rate)}</td><td>{fmtPct(r.abstention)}</td><td>{fmtPp(r.delta)}</td><td>{fmtInt(r.electores)}</td><td>{fmtInt(r.votantes)}</td></tr>)}</tbody></table></div></div></details>

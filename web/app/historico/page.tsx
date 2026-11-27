@@ -2,27 +2,36 @@
 import { useEffect, useMemo, useState } from "react";
 import EChart from "@/components/EChart";
 import {
-  Card, CsvButton, Empty, ErrorBox, Loading, Provenance, SectionTitle,
+  Card, CsvButton, Empty, ErrorBox, Provenance, SectionTitle,
   StatCard, selectClass,
 } from "@/components/ui";
-import {
-  loadColors, loadLabels, loadMeta, loadNational, loadTurnout,
-  type ColorEntry, type ElectionNat, type LabelRow, type Meta, type TurnoutRow,
-} from "@/lib/data";
+import ProvincePicker from "@/components/ProvincePicker";
+import { loadLabels, type ColorEntry, type ElectionNat, type LabelRow, type Meta, type TurnoutRow } from "@/lib/data";
+import { ColorEntrySchema, ElectionNatSchema, MetaSchema, TurnoutRowSchema } from "@/lib/types";
 import { axisX, axisY, gridBase, legendBase, tooltipBase } from "@/lib/chart";
 import { fmtDate, fmtInt, fmtPct, fmtPp, partyColor } from "@/lib/utils";
+import { useProvinceUrl } from "@/lib/use-province-url";
 import Link from "next/link";
 import { electionLabel } from "@/lib/analysis";
 import provinces from "@/public/data/provinces/index.json";
+import metaJson from "@/public/data/meta.json";
+import nationalJson from "@/public/data/results_national.json";
+import colorsJson from "@/public/data/colors.json";
+import turnoutJson from "@/public/data/turnout.json";
 
 type Metric = "cuota" | "escanos" | "votos" | "participacion";
 const DEFAULT = ["PP", "PSOE"];
+const metaData: Meta = MetaSchema.parse(metaJson);
+const natData: ElectionNat[] = (nationalJson as unknown[]).map(row => ElectionNatSchema.parse(row));
+const colorsData: ColorEntry[] = (colorsJson as { parties: unknown[] }).parties.map(row => ColorEntrySchema.parse(row));
+const turnoutData: TurnoutRow[] = (turnoutJson as unknown[]).map(row => TurnoutRowSchema.parse(row));
 
 export default function Historico() {
-  const [meta, setMeta] = useState<Meta | null>(null);
-  const [nat, setNat] = useState<ElectionNat[] | null>(null);
-  const [colors, setColors] = useState<ColorEntry[]>([]);
-  const [turnout, setTurnout] = useState<TurnoutRow[]>([]);
+  const [meta] = useState<Meta>(metaData);
+  const [nat] = useState<ElectionNat[]>(natData);
+  const [colors] = useState<ColorEntry[]>(colorsData);
+  const [turnout] = useState<TurnoutRow[]>(turnoutData);
+  const { code, select } = useProvinceUrl(provinces.map(p => p.code));
   const [metric, setMetric] = useState<Metric>("cuota");
   const [sel, setSel] = useState<string[]>(DEFAULT);
   const [eA, setEA] = useState("2019-11-10");
@@ -33,12 +42,6 @@ export default function Historico() {
   const [q, setQ] = useState("");
   const [allChanges, setAllChanges] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-
-  useEffect(() => {
-    Promise.all([loadMeta(), loadNational(), loadColors(), loadTurnout()])
-      .then(([m, n, c, t]) => { setMeta(m); setNat(n); setColors(c); setTurnout(t); })
-      .catch((e) => setErr(String(e)));
-  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -109,9 +112,6 @@ export default function Historico() {
       .sort((a, b) => b.v - a.v);
   }, [rowsB, q, loadedPair, eA, eB]);
 
-  if (err) return <ErrorBox message={err} />;
-  if (!meta || !nat) return <Loading what="series históricas" />;
-
   const valOf = (e: ElectionNat, p: string): number | null => {
     if (p === "PP" && e.election < "1989-01-01") return null;
     const f = e.parties.find((x) => x.party_id === p);
@@ -121,7 +121,14 @@ export default function Historico() {
 
   const last = nat[nat.length - 1];
   const first = nat[0];
+  const province = provinces.find(p => p.code === code)!;
   const avgTurnout = nationalTurnout.reduce((a, r) => a + r.turnout, 0) / nationalTurnout.length;
+  const shifts = nat.slice(1).flatMap((e, i) => DEFAULT.map(p => {
+    const before = nat[i].parties.find(x => x.party_id === p);
+    const after = e.parties.find(x => x.party_id === p);
+    if (!before || !after) return null;
+    return { party: p, from: nat[i].election, to: e.election, delta: after.share - before.share };
+  }).filter((x): x is { party: string; from: string; to: string; delta: number } => x !== null)).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta)).slice(0, 3);
 
   const mainOption = {
     grid: { ...gridBase, top: 40 },
@@ -191,18 +198,24 @@ export default function Historico() {
   return (
     <div className="space-y-6">
       <SectionTitle
-        kicker="Resultados · 1977–2023"
-        title="Cómo ha cambiado el voto en España"
-        desc="Sigue la evolución de PP y PSOE, cambia entre porcentaje, votos o escaños y consulta las demás candidaturas. Cada punto es una elección general; no una predicción. Alianza Popular se mantiene separada del PP."
+        kicker="Historia electoral · 1977–2023"
+        title="¿Cómo ha cambiado el voto en España desde 1977?"
+        desc="Sigue la evolución de PP y PSOE, cambia entre porcentaje, votos o escaños y abre después las demás candidaturas y la ficha de tu provincia. Cada punto es una elección general; no una predicción. Alianza Popular se mantiene separada del PP."
         updated={last.election}
         sources={["Ministerio del Interior", "INE (censo)", "Mapeo versionado de etiquetas"]}
       />
+      <section className="editorial-panel p-4"><ProvincePicker provinces={provinces} selected={code} onSelect={select} label="Elige una provincia para seguir su historia"/><p className="mt-3 text-sm text-stone-600">La serie provincial completa está en el <Link href={`/territorio?province=${code}`} className="font-semibold text-accent underline">atlas histórico de {province.name}</Link>. La selección se conserva al abrirlo.</p></section>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label="Elecciones" value={nat.length} hint={`${first.election.slice(0, 4)} → ${last.election.slice(0, 4)}`} />
         <StatCard label="Voto PP · 2023" value={fmtPct(last.parties.find(p=>p.party_id==="PP")?.share,1)} hint="Sobre votos a candidaturas" />
         <StatCard label="Voto PSOE · 2023" value={fmtPct(last.parties.find(p=>p.party_id==="PSOE")?.share,1)} hint="Identidad del registro; coaliciones separadas" />
         <StatCard label="Última participación" value={fmtPct(last.turnout, 1)} hint={fmtDate(last.election)} />
+      </section>
+      <section className="border-l-[3px] border-accent bg-teal-50 p-4 text-sm leading-relaxed text-stone-700" aria-label="Hitos observables de la serie">
+        <p className="font-semibold">Qué nos dicen los datos</p>
+        <p className="mt-1">La media de participación de las 16 elecciones es {fmtPct(avgTurnout,1)}. Entre {electionLabel(first.election)} y {electionLabel(last.election)}, el voto del PP pasó de {fmtPct(first.parties.find(p=>p.party_id==="PP")?.share ?? null,1)} a {fmtPct(last.parties.find(p=>p.party_id==="PP")?.share ?? null,1)} y el del PSOE de {fmtPct(first.parties.find(p=>p.party_id==="PSOE")?.share ?? null,1)} a {fmtPct(last.parties.find(p=>p.party_id==="PSOE")?.share ?? null,1)}.</p>
+        <details className="mt-3"><summary className="cursor-pointer font-semibold">Ver los tres cambios consecutivos más grandes</summary><ul className="mt-2 list-disc space-y-1 pl-5">{shifts.map(s => <li key={`${s.party}-${s.to}`}>{s.party}: {fmtPp(s.delta,1)} entre {electionLabel(s.from)} y {electionLabel(s.to)}.</li>)}</ul><p className="mt-2 text-xs">Diferencias de puntos porcentuales entre elecciones consecutivas; no se atribuyen a una causa concreta.</p></details>
       </section>
 
       <Card
@@ -272,7 +285,7 @@ export default function Historico() {
           )}
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={allChanges} onChange={e=>setAllChanges(e.target.checked)}/>Incluir todas las candidaturas en la comparación</label>
         </div>
-        {!changes ? <Empty what="detalle por elección" /> : (
+        {err ? <ErrorBox message={err}/> : !changes ? <Empty what="detalle por elección" /> : (
           <div className="max-h-[440px] overflow-auto rounded-lg border border-line">
             <table className="w-full text-sm">
               <caption className="sr-only">Cambios por partido entre las elecciones seleccionadas</caption>

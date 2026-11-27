@@ -4,15 +4,15 @@ import SiteNav from "@/components/SiteNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "El Último Diputado — Reparto provincial e historia electoral",
-  description: "Descubre cómo se decidió el último diputado de tu provincia. León 2023 como punto de partida, resultados oficiales y calculadora D’Hondt integrada.",
+  title: "El Último Diputado — Entiende cómo vota España",
+  description: "Explora los resultados, la participación y la historia electoral de cada provincia con datos oficiales, visualizaciones claras y fuentes verificables.",
   openGraph: {
-    title: "El Último Diputado",
-    description: "Explora tu provincia, reconstruye el reparto de 2023 y compara escenarios matemáticos.",
+    title: "Entiende cómo vota España · El Último Diputado",
+    description: "Resultados, participación e historia electoral de las 52 provincias, explicados con datos oficiales.",
     type: "website",
     locale: "es_ES",
   },
-  twitter: { card: "summary", title: "El Último Diputado", description: "Reparto provincial, participación e historia electoral con datos oficiales." },
+  twitter: { card: "summary", title: "Entiende cómo vota España", description: "Resultados, participación e historia electoral de cada provincia con datos oficiales." },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,9 +42,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Geometría: Eurostat GISCO (© EuroGeographics). Demografía del archivo: INE (CC BY 4.0).
               Los escenarios son matemáticos e hipotéticos; no son previsiones electorales.
             </p>
-            <p className="mt-2">
-              <Link href="/analisis" className="underline">Más análisis</Link> · <Link href="/metodologia" className="underline">Metodología y fuentes</Link>.
-            </p>
+            <nav aria-label="Recursos complementarios" className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+              {[
+                ["/demografia", "Demografía"],
+                ["/territorio", "Atlas histórico"],
+                ["/analisis", "Más análisis"],
+                ["/aprende", "Aprende D’Hondt"],
+                ["/laboratorio-ml", "Laboratorio ML"],
+                ["/metodologia/modelos", "Modelos"],
+                ["/metodologia", "Metodología y fuentes"],
+                ["/partidos", "Catálogo de candidaturas"],
+              ].map(([href, label]) => <Link key={href} href={href} className="underline underline-offset-2">{label}</Link>)}
+            </nav>
           </div>
         </footer>
       </body>

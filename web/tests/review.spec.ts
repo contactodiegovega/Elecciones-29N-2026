@@ -4,8 +4,10 @@ test.afterEach(async ({ page }) => { expect(await page.pageErrors()).toEqual([])
 
 test("revisión: calculadora histórica y mapa operativos", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province", "24");
+  await expect(page.getByTestId("province-summary")).toHaveAttribute("data-province", "24");
   await expect(page.getByRole("status").filter({ hasText: "Revisión limitada" })).toBeVisible();
+  await page.goto("/provincias?province=24#calculadora");
+  await page.getByText("¿Cuántos votos cambiarían un diputado?", { exact: true }).click();
   await page.getByRole("combobox", { name: "Candidatura para votos mínimos" }).selectOption("VOX - VOX");
   await expect(page.getByTestId("minimum-votes")).toContainText("10.839");
   await page.goto("/provincias");

@@ -11,7 +11,7 @@ export function CurrentProvinceParticipation() {
 
 export default function ProvinceLinks({ code, election="2023-07-23" }: { code:string; election?:string }) {
   return <nav aria-label="Explora esta provincia" className="province-context-links">
-    <Link href={`/?province=${code}#provincia`}>Último diputado y calculadora · 2023</Link>
+    <Link href={`/provincias?province=${code}#calculadora`}>Último diputado y simulador · 2023</Link>
     <Link href={`/territorio?province=${code}&election=${election}`}>Atlas histórico</Link>
     <Link href={`/participacion?province=${code}&election=${election}`}>Participación provincial</Link>
     <Link href={`/demografia?province=${code}`}>Demografía provincial</Link>

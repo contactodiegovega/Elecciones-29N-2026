@@ -3,11 +3,12 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { CsvButton, ErrorBox, Loading, selectClass } from "./ui";
 import ProvincePicker from "./ProvincePicker";
+import ProvinceSummary from "./ProvinceSummary";
 import SeatStrip from "./SeatStrip";
 import { ProvinceDataSchema, type ProvinceData, type ProvinceIndex } from "@/lib/province";
 import { addVotes, analyzeLastSeat, DEFAULT_PROVINCE, minimumAdditionalVotes, shortCandidacy, transferVotes } from "@/lib/last-seat";
 import { useProvinceUrl } from "@/lib/use-province-url";
-import { fmtDec, fmtInt, fmtPct } from "@/lib/utils";
+import { fmtDec, fmtInt } from "@/lib/utils";
 import DhondtLesson from "./DhondtLesson";
 import ProvinceLinks from "./ProvinceLinks";
 
@@ -41,38 +42,14 @@ function ProvinceAnalysis({ data }: { data: ProvinceData }) {
   const scenario = calculation.result;
   const changed = seatYear !== "2023" || blank !== turnout.votos_blancos || calculation.rows.some((r, i) => r.v !== rows[i].v);
   const reset = () => { setEdits({}); setAmount("0"); setBlank(turnout.votos_blancos); setSeatYear("2023"); };
-  const last = baseline.last;
-  const next = baseline.next;
+  const quickAdjust = (delta: number) => setAmount(String(Math.max(0, (Number(amount) || 0) + delta)));
   const choiceOptions = parties.map(r => <option key={r.label} value={r.label}>{shortCandidacy(r.label)}</option>);
 
   return <div className="space-y-7" data-testid="province-analysis" data-province={data.code}>
-    <section id="provincia" className="province-story" aria-label={`Resultados oficiales de ${data.name} en 2023`}>
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
-        <div><p className="eyebrow">Elecciones generales · 23 julio 2023</p><h2 className="mt-1 text-3xl font-bold tracking-tight">{data.name}<span className="ml-3 text-lg font-normal text-stone-500"> {data.seats2023} {data.seats2023 === 1 ? "diputado" : "diputados"}</span></h2></div>
-        <a href={BOE2023} target="_blank" rel="noreferrer" className="text-xs text-accent underline underline-offset-4">Fuente: Interior / JEC ↗</a>
-      </div>
-      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-stone-500">
-        <div><dt className="inline">Participación </dt><dd className="inline font-semibold text-ink">{fmtPct(turnout.turnout_rate)}</dd></div>
-        <div><dt className="inline">Votos válidos </dt><dd className="inline font-semibold text-ink">{fmtInt(turnout.votos_validos)}</dd></div>
-        <div><dt className="inline">Censo </dt><dd className="inline font-semibold text-ink">{fmtInt(turnout.electores)}</dd></div>
-      </dl>
-      <div className="mt-5 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
-        <div><h3 className="mb-3 text-sm font-semibold">Así quedaron los diputados</h3><SeatStrip allocation={baseline.allocation} colors={colors} label="Reparto oficial 2023" />
-          <p className="mt-4 hidden text-sm leading-relaxed text-stone-600 sm:block">{baseline.matchesOfficial ? "Reparto comprobado con los votos oficiales de 2023." : "Reparto histórico pendiente de revisión."} {data.seats2023 === 1 ? "Gana la candidatura con más votos." : `Los ${data.seats2023} cocientes más altos recibieron un diputado cada uno.`}</p>
-        </div>
-        <div>{last && next && <>
-          <div className="grid grid-cols-2 gap-3">{[last, next].map((q, i) => <div key={q.rank} className={`cutoff-cell ${i === 0 ? "cutoff-winner" : ""}`}>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-600">{i === 0 ? "Último diputado" : "El siguiente, fuera"}</p>
-            <p className="mt-2 text-xl font-bold">{shortCandidacy(q.label)}</p><p className="mt-1 text-sm tabular">{fmtInt(q.votes)} ÷ {q.divisor}</p><p className="mt-1 text-xl font-semibold tabular">{fmtDec(q.value)}</p>
-            <div className="mt-3 h-1.5 rounded-full bg-white"><div className="h-full rounded-full" style={{ backgroundColor: colors[q.label], width: `${q.value / last.value * 100}%` }} /></div>
-          </div>)}</div>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600"><strong className="text-ink">{shortCandidacy(last.label)} obtuvo el último diputado.</strong> Su cociente superó al siguiente en {fmtDec(baseline.gap)}. Esa diferencia entre divisiones no equivale a votos que faltaban.</p>
-        </>}</div>
-      </div>
-    </section>
+    <ProvinceSummary data={data} result={baseline} />
 
     <section id="calculadora" className="calculator-workbench" aria-label="Calculadora de cambios hipotéticos">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="eyebrow">Prueba y compara · en esta misma provincia</p><h2 id="scenario-title" tabIndex={-1} className="mt-1 text-2xl font-bold tracking-tight">¿Y si cambiaran los votos?</h2></div><button type="button" className="text-xs font-semibold text-accent underline underline-offset-4" onClick={reset}>Restablecer 2023</button></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="eyebrow">Empieza en el resultado oficial · cambia una cifra y mira el reparto</p><h2 id="scenario-title" tabIndex={-1} className="mt-1 text-2xl font-bold tracking-tight">Simulador de escaños de {data.name}</h2></div><button type="button" className="text-xs font-semibold text-accent underline underline-offset-4" onClick={reset}>Volver al resultado oficial</button></div>
       <div className="mt-5 grid gap-6 lg:grid-cols-[1fr_1fr]">
         <div>
           <div role="group" aria-label="Modo del escenario" className="scenario-tabs">
@@ -87,6 +64,10 @@ function ProvinceAnalysis({ data }: { data: ProvinceData }) {
           </div>}
           {mode === "manual" && <div className="mt-4 grid max-h-80 gap-3 overflow-auto sm:grid-cols-2">{rows.map(r => <label key={r.label} className="text-xs">{shortCandidacy(r.label)}<input type="number" min="0" max="100000000" aria-label={`Votos manuales de ${shortCandidacy(r.label)}`} value={edits[r.label] ?? r.v} onChange={e => { const n = e.target.valueAsNumber; if (Number.isSafeInteger(n) && n >= 0 && n <= 100000000) setEdits(v => ({ ...v, [r.label]: n })); }} className="mt-1 w-full rounded-lg border border-line p-3" /></label>)}</div>}
           <p className="mt-3 text-xs leading-relaxed text-stone-500">{mode === "manual" ? "Introduce los votos de cada candidatura. El blanco permanece constante salvo que lo edites en Más controles. Se recalculan el total válido y el umbral." : mode === "add" ? "Se añaden votos solo a la candidatura elegida. Las demás y el blanco se mantienen; crece el total de votos válidos." : "Los votos salen del origen y llegan al destino: el total de votos válidos se conserva."} El reparto se actualiza al escribir.</p>
+          {mode === "add" && <fieldset className="mt-4">
+            <legend className="text-xs font-semibold text-stone-600">Ajustes rápidos · controles de interfaz, no previsiones</legend>
+            <div className="leon-quick-votes mt-2">{[100, 500, 1000, 5000].map(n => <div key={n}><button type="button" aria-label={`Restar ${n} votos`} onClick={() => quickAdjust(-n)}>−{fmtInt(n)}</button><button type="button" aria-label={`Añadir ${n} votos`} onClick={() => quickAdjust(n)}>+{fmtInt(n)}</button></div>)}</div>
+          </fieldset>}
           {calculation.error && <p role="alert" className="mt-3 text-sm text-red-800">{calculation.error} Se muestra el reparto sin aplicar esa operación.</p>}
         </div>
         <div className="scenario-result" role="region" aria-live="polite" aria-label="Resultado del escenario">
@@ -109,18 +90,17 @@ function ProvinceAnalysis({ data }: { data: ProvinceData }) {
       </details>
     </section>
 
-    <DhondtLesson data={data} />
+    <details id="calculo" className="advanced-fold"><summary>Ver cálculo completo del último escaño</summary><div className="mt-4"><DhondtLesson data={data} /></div></details>
     <section className="editorial-panel p-5"><p className="eyebrow">Sigue los datos de {data.name}</p><h2 className="mt-2 text-xl font-bold">Su participación y su historia, en el mismo recorrido</h2><ProvinceLinks code={data.code}/></section>
 
-    <section className="sensitivity-section" aria-label="Votos mínimos adicionales">
-      <div><p className="eyebrow">La sensibilidad del reparto</p><h2 className="mt-1 text-xl font-bold">¿Cuántos votos más cambiarían un diputado?</h2></div>
+    <details className="advanced-fold"><summary>¿Cuántos votos cambiarían un diputado?</summary><section className="mt-4" aria-label="Votos mínimos adicionales">
+      <p className="text-sm text-stone-600">Se parte de los votos del escenario visible y se mantienen constantes todas las demás candidaturas y el blanco. No es un umbral fijo para otra elección.</p>
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <label className="text-sm">Consulta cualquier candidatura<select value={sensitivityParty} onChange={e => setSensitivityParty(e.target.value)} aria-label="Candidatura para votos mínimos" className={`${selectClass} ml-0 mt-2 block min-w-48 sm:ml-3 sm:mt-0 sm:inline-block`}>{choiceOptions}</select></label>
         {minimum.status === "ok" ? <p data-testid="minimum-votes" className="text-3xl font-bold tracking-tight tabular">+{fmtInt(minimum.votes)} <span className="text-sm font-normal text-stone-500">votos para su diputado nº {minimum.target}</span></p> : <p role="status" className="text-sm text-stone-500">{minimum.status === "full" ? "Ya tiene todos los diputados de la provincia." : minimum.status === "draw" ? "El escenario actual necesita un sorteo: no se toma el orden provisional como punto de partida." : "El mínimo excede el límite de cálculo de mil millones de votos por candidatura."}</p>}
       </div>
       {minimum.status === "ok" && <p className="mt-3 text-sm text-stone-600">{minimum.losers.length ? `Perdería un escaño: ${minimum.losers.map(shortCandidacy).join(", ")}.` : minimum.after.drawRequired ? "La candidatura que pierde depende de un sorteo entre los cocientes empatados." : "Se cubriría un escaño que no estaba adjudicado."} Mínimo entero comprobado: con un voto menos no se garantiza ese diputado.{minimum.previousRequiresDraw ? " El valor anterior necesita sorteo." : ""}</p>}
-      <p className="mt-2 text-xs leading-relaxed text-stone-500">Se parte de los votos del escenario visible y se mantienen constantes todas las demás candidaturas y el blanco. No es un umbral fijo para otra elección.</p>
-    </section>
+    </section></details>
 
     <details className="advanced-fold"><summary>Votos y escaños de todas las candidaturas</summary><section className="mt-4" aria-label="Votos y escaños de todas las candidaturas">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-bold">Todos los votos, antes y después</h2><CsvButton filename={`${data.code}_2023_escenario.csv`} rows={rows.map(r => ({ candidatura: r.label, votos_2023: r.v, escanos_2023: r.s, votos_escenario: calculation.rows.find(x => x.label === r.label)?.v, escanos_escenario: scenario.allocation[r.label], asignacion_escenario: seatYear }))} /></div>
@@ -140,8 +120,8 @@ function ProvinceAnalysis({ data }: { data: ProvinceData }) {
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-accent"><a className="underline" href="https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de-descargas/">Interior · resultados definitivos</a><a className="underline" href={BOE2023}>JEC · BOE 2023</a><a className="underline" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742">BOE · asignación 2026</a></div>
     </details>
     <div className="flex flex-wrap items-center gap-3 text-xs"><button type="button" className="text-accent underline underline-offset-4" onClick={async () => {
-      try { await navigator.clipboard.writeText(`${location.origin}/?province=${data.code}`); setShareMessage("Enlace de provincia copiado. Los cambios de votos no se incluyen."); }
-      catch { setShareMessage(`Comparte esta dirección: ${location.origin}/?province=${data.code}`); }
+      try { await navigator.clipboard.writeText(`${location.origin}/provincias?province=${data.code}#calculadora`); setShareMessage("Enlace de provincia copiado. Los cambios de votos no se incluyen."); }
+      catch { setShareMessage(`Comparte esta dirección: ${location.origin}/provincias?province=${data.code}#calculadora`); }
     }}>Compartir esta provincia ↗</button><span role="status" className="text-stone-500">{shareMessage}</span></div>
   </div>;
 }

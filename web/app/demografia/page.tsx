@@ -1,30 +1,27 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import EChart from "@/components/EChart";
 import ProvincePicker from "@/components/ProvincePicker";
 import ProvinceLinks from "@/components/ProvinceLinks";
-import { Card, CsvButton, ErrorBox, Loading, Provenance, StatCard, selectClass } from "@/components/ui";
-import { demographicSeries, DemographicHistorySchema, type DemographicHistory } from "@/lib/demographic-history";
+import { Card, CsvButton, Loading, Provenance, StatCard, selectClass } from "@/components/ui";
+import { demographicSeries, DemographicHistorySchema } from "@/lib/demographic-history";
 import { axisX, axisY, gridBase, tooltipBase } from "@/lib/chart";
 import { fmtDec, fmtInt, fmtPct } from "@/lib/utils";
 import { useProvinceUrl } from "@/lib/use-province-url";
 import provinces from "@/public/data/provinces/index.json";
+import historyJson from "@/public/data/demographic_history.json";
 
 const Technical=dynamic(()=>import("@/components/DemographyTechnical"),{loading:()=> <Loading what="los análisis complementarios"/>});
+const data=DemographicHistorySchema.parse(historyJson);
 export default function Demografia() {
-  const [data,setData]=useState<DemographicHistory|null>(null);
-  const [error,setError]=useState("");
   const [subject,setSubject]=useState("population");
   const [scope,setScope]=useState("ES");
   const [from,setFrom]=useState(2000);
   const [to,setTo]=useState(2021);
   const [technical,setTechnical]=useState(false);
   const {code,select}=useProvinceUrl(provinces.map(p=>p.code));
-  useEffect(()=>{let alive=true;fetch("/data/demographic_history.json").then(async r=>{if(!r.ok)throw Error(`Demografía no disponible: HTTP ${r.status}`);return DemographicHistorySchema.parse(await r.json());}).then(d=>{if(alive)setData(d);}).catch(e=>{if(alive)setError(String(e));});return()=>{alive=false;};},[]);
-  if(error)return <ErrorBox message={error}/>;
-  if(!data)return <Loading what="las series oficiales de población"/>;
   const name=provinces.find(p=>p.code===code)!.name;
   const country=demographicSeries(data,"ES"), province=demographicSeries(data,code);
   const series=scope==="ES"?country:province;

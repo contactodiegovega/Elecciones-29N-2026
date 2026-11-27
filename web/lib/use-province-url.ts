@@ -1,5 +1,5 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { resolveProvince } from "./last-seat";
 
 function subscribe(callback: () => void) {
@@ -17,6 +17,7 @@ const serverSnapshot = () => null;
  * as an external store rather than suspending hydration on a server query.
  */
 export function useProvinceUrl(codes: string[]) {
+  useEffect(() => { window.dispatchEvent(new Event("provincechange")); }, []);
   const requested = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const code = resolveProvince(requested, codes);
   const select = (next: string) => {
