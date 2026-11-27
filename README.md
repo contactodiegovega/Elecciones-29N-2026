@@ -46,6 +46,9 @@ Método vigente de escenarios, correspondencias históricas y límites:
 Reorganización vigente, fuentes, rutas, tests y revisión local:
 [docs/NAVIGATION_DATA_REPORT.md](docs/NAVIGATION_DATA_REPORT.md).
 
+Especial León: 16 generales, 12 autonómicas, censo, participación municipal,
+UPL y simulador: [docs/ESPECIAL_LEON_REPORT.md](docs/ESPECIAL_LEON_REPORT.md).
+
 Configuración de Vercel, arquitectura, requisitos de compilación y pasos de
 GitHub: [docs/VERCEL.md](docs/VERCEL.md).
 

@@ -1,0 +1,338 @@
+[
+  {
+    "file": "%5B%5B...params%5D%5D-ad7046ce21432bb2.js",
+    "source_url": "https://servicios.jcyl.es/elec/_next/static/chunks/pages/%5B%5B...params%5D%5D-ad7046ce21432bb2.js",
+    "sha256": "168820359e0be82f3d882078f6a06e43ac53bc671725590eb20aa1f6e065f547",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "196-c53618c8bd9971bd.js",
+    "source_url": "https://servicios.jcyl.es/elec/_next/static/chunks/196-c53618c8bd9971bd.js",
+    "sha256": "1cb33886406e98bfc8b25d42fc0fa8b0da430bf6069b919384d51c8af97bf860",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "442-1a2910caf4bb23a8.js",
+    "source_url": "https://servicios.jcyl.es/elec/_next/static/chunks/442-1a2910caf4bb23a8.js",
+    "sha256": "abf5f658e44aeff217e3bbc1333efd2a19a6fca9ceacae8d6431efc917eac28c",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "861-8d4377eb9b4a5e11.js",
+    "source_url": "https://servicios.jcyl.es/elec/_next/static/chunks/861-8d4377eb9b4a5e11.js",
+    "sha256": "045d42a6ebb2450997af88e285cd5dc7dfa04a763d7136d01767c32e7941a2ea",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "_app-9de7fa34b7dbbc8e.js",
+    "source_url": "https://servicios.jcyl.es/elec/_next/static/chunks/pages/_app-9de7fa34b7dbbc8e.js",
+    "sha256": "1b323b09de1ff01f6dcb1eec7034a988124ffea964c30761c78c46698b729590",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_1983.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/603/772/Resultados%20elecciones%20Cortes%20Castilla%20y%20Le%C3%B3n%201983.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "68e29bf6853d4171ff6de428fac85f65643c6fef16a1f3056af3daeba63c0f27",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_1987.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/291/301/Result%20Elec%201987.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "a28c33cf000f37faf54f380428b0b7d3ead7d55b24cbdb9aa2a46e54b0a0581f",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_1991.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/188/320/Result%20Elec%201991.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "5abaf0925d2880d50beac95afaace1753aa644d2f4e2b32e66705d9082cef0da",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_1995.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/704/855/Result%20Elec%201995.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "3b16c38ce06902d9bce0616866e71fcfadaee839041ff2786d715f15f3c3b3a2",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_1999.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/196/367/Result%20Elec%201999.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "e7f06469e0d1b8b3a538c44c6540006a7d18c085fe150750807b444394ac0c03",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2003.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/445/938/Result%20Elec%202003.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "65072ff9d8013b1a5e211af5839bda905c29f8190f453754ed385322b704df52",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2007.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/961/449/Result%20Elec%202007.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "73ebf2bfc9e173f8963dda5fcc236f3b0d324fb437c993235152f3756e15b4ea",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2011.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/698/208/Result_Elec_2011.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "b3ded7b641f91284dfd965105c8a6b37d73396d5179e96f18224b7b56dafe48c",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2015.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/154/987/Resultados%20elecciones%20Cortes%20Castilla%20y%20Le%C3%B3n%202015.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "6cb3c0f676458f499bcdf3fa71be280efdba12efee62aaf3101630f78aab0829",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2019.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/390/465/Resultados%202019.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "e736bb898ca0355a295400c75e6851577cf46988a417dbc37a7c203299e288a9",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2022.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/92/341/BOCYL-D-09032022-13.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "7ff6a93e3e47eef32cc64037163e9605b74a5469d45c11ec4ff05001b5dec3d7",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "act_2026.pdf",
+    "source_url": "https://www.jcyl.es/web/jcyl/binarios/603/96/BOCYL_ResultadosElectorales2026.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true",
+    "sha256": "2954a53a27cd24e9634fcf8521ab8801a6b7df9c94c07c0ddb54e48c81686fb2",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "archive_1.html",
+    "source_url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026",
+    "sha256": "42e29027d68bdf52c55547ba0907b3d9888926562475b0144e1fdfa6b24d3b2f",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "cis3550_questionnaire.pdf",
+    "source_url": "https://www.cis.es/documents/20117/13893795/cues3550.pdf/e0be2d66-b5f3-49fd-baf8-6106886b5c0b?version=1.0",
+    "sha256": "95e682c1e2e90462d087c8fab14b674d6169f2dc01c4783d384f6c92d748e524",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "cis3550_technical.pdf",
+    "source_url": "https://www.cis.es/documents/20117/13893795/FT3550.pdf/5507d5a1-8b75-ffd4-5a53-95f0729c686f?version=1.0",
+    "sha256": "761077048ada7573ff84df72af345a9e1e97e7328f460bdb686043c9f505368c",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_1983.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198305/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "3dffaea409fa26e6a62822189d16437e29b30a3ed5dc76d393fa9b2106a16a11",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_1987.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198706/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "2fdd79375c0a51a2c93c6b921192cf7259da593995f8ea229e3d9940e33281cb",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_1991.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199105/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "3b5219b48e9d57ed6b3d8625b21f3c4e3e0f099c44155855cffcf6a52976d81a",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_1995.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199505/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "be93ffb03628e7e06fe10744748d763ff666c433443c66d455f6ae809d69d425",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_1999.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199906/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "9e75502db9fcb6d2ffada2287a03bb8ab9389e7378c49c856bb7723dd13af377",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2003.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/200305/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "9fe10a793b58b6d7f371c3a6f5c94175f21c5a396b5ba816edfc96fba3c5f777",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2007.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/200705/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "c2f90c2d5505db7f1f7c055ee9489d9ade2f9d00dc9f8ff6149696516b253d45",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2011.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201105/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "3fdc84c37cf799ddfd436b4f7cf42fca81db496b1bf138049d5d355e992078c2",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2015.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201505/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "10485d0e1b0ce912a83d7585592e785f8e66e7dc4e15330636627a1a39a0562d",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2019.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201905/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "65b9875fc7668a9069b40b8f7b903f545dca7a110c64b29ec553883934bf8bd2",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2022.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/202202/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "d669ec70f283ec5a8f9860da9958af2bc1aaa07d577b812723b234f5c9300b69",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "community_2026.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/202603/scope/000000000000000000000334/1/508/1/1/30.json",
+    "sha256": "8afbfcec830c7ce172b04a622cac6989cbc615a88fac5355e0e95503fdf22b19",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "config.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/config/web.json",
+    "sha256": "58a7dd0a18d983d5818311510aff25bdcdf69afc015141707af2ea2a9efa8328",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "cyL_stations.json",
+    "source_url": "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/resultados-electorales-1983-actualidad/exports/json?select=ano%2Ccodigo_de_mesa%2Cmax%28censo%29+as+electores%2Cmax%28total_votantes%29+as+votantes&group_by=ano%2Ccodigo_de_mesa",
+    "sha256": "6df440d6d98945b09f4da55431bf9a9ae17aef8f121a923f5fc19c177164a449",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "frente_amplio.html",
+    "source_url": "https://ileon.eldiario.es/politica/tres-candidaturas-tres-formas-disputar-voto-progresista-leonesista-leon_1_13681630.html",
+    "sha256": "1482ac26b3360a840ce5f4a173efcfe44652e25b9ec21f23729f620b5c1c92fe",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "municipal_geometry.json",
+    "source_url": "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/limites-municipales-de-castilla-y-leon-recintos/exports/json?where=c_prov_id%3D%2724%27",
+    "sha256": "1678ae6e454b094fe9d9dcd68510b7d2967dbe142b8a1109dfa7bda141a9e5a6",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "municipal_votes.json",
+    "source_url": "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/resultados-electorales-1983-actualidad/exports/json?select=ano%2Ccodigo_municipio%2Cmunicipio%2Cpartido%2Csum%28no_votos%29+as+votos&group_by=ano%2Ccodigo_municipio%2Cmunicipio%2Cpartido&where=provincia%3D%27LE%C3%93N%27+OR+provincia%3D%27Le%C3%B3n%27",
+    "sha256": "71b95818bf1885615087172d89a5442569b701e6060f4abcb34205e89ae4541d",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "official_results.html",
+    "source_url": "https://www.jcyl.es/web/es/elecciones/resultados.html",
+    "sha256": "4b6f22abbf4faef0841130c9e950616e013bb477333fd67e0c205a998c0bc233",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "portal.html",
+    "source_url": "https://servicios.jcyl.es/elec/",
+    "sha256": "ddca793c358df54acb9416afe0a247e33045d8bc0f77ecbfff610364376ee5c6",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "portal_1983.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198305/scope/00000000000000000000097e/1/508/1/0.json",
+    "sha256": "ddca793c358df54acb9416afe0a247e33045d8bc0f77ecbfff610364376ee5c6",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_1983.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198305/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "96605e368ce7b86a71f2b3c5e62631db50b1c980cb0add5022d96f54c565ddcf",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_1987.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198706/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "ca17e40dfd9ba8460f8009a97131452c66ca5b4cc4300f2945502fff25477d55",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_1991.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199105/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "afba8ef52b3ce69b772a11d869b427b87904885e91fd7fdc46e168e4fbe257a0",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_1995.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199505/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "fe70156abf82e70f6bcb9d49d4f6612f5e46958a7440fcd0c025a0d43c99cc06",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_1999.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/199906/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "401691ef3023b142ae04d741362c030f876333237e18098936d12b92b4eb3dbe",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2003.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/200305/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "359cab83600b0f119c0b043d212a9d50d2d61fdc936e76585a392b2b92044e12",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2007.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/200705/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "a8e70ba26b407262184318b4a6899b9bf0db3f638842eac15e661fd2cca08b23",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2011.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201105/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "92cb53a9a9d86c43bad2aa98db21e188e9d4387429a42bfe8a1c7ebc61ddc930",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2015.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201505/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "3feef65f3d5ca5554a592e3526613905c9ab724b43deea2a92e441d7571871ae",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2019.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/201905/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "50aaa555904ba180d1878d79768fa70df2419d58ef228745819276a0ed6a1dbc",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2022.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/202202/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "583b223e2cc844c36c4afbd6c3ec9df1318b9fe61b35ba8c7f4a30aa8f676db0",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "regional_2026.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/202603/scope/00000000000000000000097e/1/508/1/1/90.json",
+    "sha256": "ea23573165f3a6c9e277b6f886f003624d53df3e54b18014628b74409eda4669",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "sample1983.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/198305/scope/00000000000000000000097e/1/508/2/0.json",
+    "sha256": "ddca793c358df54acb9416afe0a247e33045d8bc0f77ecbfff610364376ee5c6",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "scopes.json",
+    "source_url": "https://servicios.jcyl.es/elec/backend-difu/nomenclator/scopes.json",
+    "sha256": "a59b37df31b645c4f34e40e954e01fc7abda5441c83f594e3a2e03b263f3d0d3",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "stations.json",
+    "source_url": "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/resultados-electorales-1983-actualidad/exports/json?select=ano%2Ccodigo_de_mesa%2Ccodigo_municipio%2Cmunicipio%2Cmax%28censo%29+as+electores%2Cmax%28total_votantes%29+as+votantes%2Cmax%28votos_nulos%29+as+nulos%2Cmax%28votos_blanco%29+as+blancos&group_by=ano%2Ccodigo_de_mesa%2Ccodigo_municipio%2Cmunicipio&where=provincia%3D%27LE%C3%93N%27+OR+provincia%3D%27Le%C3%B3n%27",
+    "sha256": "72d48c41de6633762ec895471d0b8a2e1a867c1f985a98f969abb7a18fe35d91",
+    "retrieved_at": "2026-11-27"
+  },
+  {
+    "file": "votes.json",
+    "source_url": "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/resultados-electorales-1983-actualidad/exports/json?select=ano%2Cpartido%2Csum%28no_votos%29+as+votos&group_by=ano%2Cpartido&where=provincia%3D%27LE%C3%93N%27+OR+provincia%3D%27Le%C3%B3n%27",
+    "sha256": "fd184bf34e5af7694d480d6b55f81799b134762a41a0be35c090f19eac9cc027",
+    "retrieved_at": "2026-11-27"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026",
+    "status": 200,
+    "candidates": []
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=2",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=2"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=3",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=3"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=4",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=4"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=5",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=5"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=6",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=6"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=7",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=7"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=8",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=8"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=9",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=9"
+  },
+  {
+    "url": "https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=10",
+    "status": "failed",
+    "error": "403 Client Error: Forbidden for url: https://www.lanuevacronica.com/tag/elecciones-generales-2026?_page=10"
+  }
+]

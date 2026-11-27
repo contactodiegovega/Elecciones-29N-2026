@@ -111,18 +111,20 @@ Se guardan en [docs/screenshots](../docs/screenshots/). El informe HTML de Playw
 Si OneDrive impide limpiar una caché con `EINVAL readlink`, conservar la carpeta generada con otro nombre antes de compilar. No hace falta tocar los datasets ni arrancar servidores repetidamente.
 # Especial León
 
-Nueva ruta editorial: **`/leon`**, accesible desde Inicio. Datos históricos, UPL,
-demografía, cuarto diputado de 2023 y calculadora integrada. Informe de fuentes,
-correcciones del dato provisional autonómico y guía de revisión:
+Ruta editorial ampliada: **`/leon`**, accesible desde Inicio. Incluye 16
+generales (1977–2023), 12 autonómicas (1983–2026), censo y CERA, participación
+con explorador municipal, historia de UPL, Frente Amplio, cuarto diputado de
+2023 y simulador D’Hondt con base 2023 o hipótesis 2026 vacía. Informe de
+fuentes, discrepancias, límites de encuestas y guía de revisión:
 [docs/ESPECIAL_LEON_REPORT.md](../docs/ESPECIAL_LEON_REPORT.md).
 
-Exportación local preparada en `.next-leon/`. Desde `web/`, en PowerShell:
+Exportación local vigente: `.next-leon-expanded/`. Desde `web/`, en PowerShell:
 
 ```powershell
-$env:PREVIEW_DIRECTORY = '.next-leon'
+$env:PREVIEW_DIRECTORY = '.next-leon-expanded'
 npm run preview
 # http://127.0.0.1:4173/leon
 ```
 
-Para regenerar: `$env:NEXT_EXPORT_DIR = '.next-leon'` y `npm run build`.
+Para regenerar: `$env:NEXT_EXPORT_DIR = '.next-leon-expanded'` y `npm run build`.
 La publicación continúa bloqueada hasta autorización y revisión de artefactos remotos.

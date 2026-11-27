@@ -18,10 +18,12 @@ describe("Especial León: fuentes, universos y datos definitivos", () => {
     for (const [amount,seats] of [[10838,0],[10839,1]]) expect(analyzeLastSeat(addVotes(province.rows,vox,amount),4,province.turnout.votos_blancos).allocation[vox]).toBe(seats);
   });
   it("distingue tipos electorales y corrige el dato autonómico provisional", () => {
-    expect(data.general.map(e=>e.provenance.election_type)).toEqual(["congress","congress"]);
-    expect(data.regional.map(e=>e.provenance.election_type)).toEqual(["regional","regional","regional"]);
+    expect(data.general).toHaveLength(16);
+    expect(data.regional).toHaveLength(12);
+    expect(data.general.every(e=>e.provenance.election_type==="congress")).toBe(true);
+    expect(data.regional.every(e=>e.provenance.election_type==="regional")).toBe(true);
     expect(data.regional.at(-1)!.rows.reduce((n,r)=>n+r.v,0)).toBe(232830);
-    expect(data.regional.at(-1)!.rows.find(r=>r.label==="UPL")?.v).toBe(48931);
+    expect(data.regional.at(-1)!.rows.find(r=>r.series_id==="UPL")?.v).toBe(48931);
     expect(data.regional.at(-1)!.provenance.corrections).toHaveLength(2);
     const corrupted=structuredClone(special);
     corrupted.regional[0].provenance.election_type="congress";

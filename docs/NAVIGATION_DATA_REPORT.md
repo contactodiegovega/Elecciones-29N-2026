@@ -46,7 +46,7 @@ No reaplicar ni hacer `pop` de ese respaldo sobre los cambios actuales sin revis
 | `/simulador?province=28` | Mismo comportamiento de compatibilidad, sin pasar por una sección independiente de escenarios. |
 | `/tu-provincia`, `/ultimo-escano` | Conservan la provincia al llevar al explorador de Inicio. |
 | `/diputados` | Conserva el acceso a Provincias. |
-| `/leon` | Reportaje anterior conservado y probado. |
+| `/leon` | Reportaje ampliado con historia 1977–2023/1983–2026, censo, municipios, UPL y simulador. |
 
 En una exportación estática, la compatibilidad con parámetros se realiza en el navegador mediante `router.replace`, con enlace de respaldo visible. No se presenta como una redirección HTTP de servidor. Las rutas retiradas de encuestas continúan sin servir esos contenidos.
 

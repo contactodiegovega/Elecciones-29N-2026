@@ -1,0 +1,22 @@
+[
+  {
+    "year": 1995,
+    "portal_voters": 308902,
+    "official_voters": 312248,
+    "action": "Totales transcritos del cuadro I del BOCYL; no se corrigen por inferencia."
+  },
+  {
+    "year": 1999,
+    "portal_voters": 292306,
+    "official_voters": 295912,
+    "action": "Totales transcritos del cuadro I del BOCYL; no se corrigen por inferencia."
+  },
+  {
+    "year": 2019,
+    "portal_census": 386449,
+    "official_census": 433250,
+    "portal_upl": 26647,
+    "official_upl": 26705,
+    "action": "Usar acta BOCYL para resultado provincial; conservar mesas CER separadas."
+  }
+]

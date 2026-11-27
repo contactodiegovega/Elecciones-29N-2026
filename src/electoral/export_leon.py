@@ -84,7 +84,9 @@ def main():
                   census=dict(total=425983,spain=370903,abroad=55080,provenance=provenance(URLS["census"],"official_electoral_census","2026-11-29","2026-10-09","congress")),
                   upl_decision=dict(provenance=provenance(URLS["upl"],"news_agency","2026-10-13","2026-10-13","congress")),
                   notes=["No se fusionan coaliciones ni elecciones de distinto tipo.","Generales: porcentajes sobre candidaturas, como el dataset existente; autonómicas 2026: sobre válidos; históricos RTVE: porcentaje publicado.","UPL 2026 definitiva: 48931. RTVE provisional al 99,8 %: 48709. No se mezclan ambos recuentos.","UPL: gris neutro heredado del registro, sin atribución de color corporativo verificado."])
-    (PUBLIC / "leon_special.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    from leon_history_export import expand_special
+    result = expand_special(result)
+    (PUBLIC / "leon_special.json").write_text(json.dumps(result,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     research = ROOT / "data/research"
     research.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))

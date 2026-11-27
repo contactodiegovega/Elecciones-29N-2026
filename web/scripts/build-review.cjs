@@ -61,6 +61,7 @@ function prepareReview(stage = STAGE) {
   }
   fs.mkdirSync(path.join(pub, 'maps'), { recursive: true });
   fs.copyFileSync(path.join(source, 'maps/spain_provinces.geojson'), path.join(pub, 'maps/spain_provinces.geojson'));
+  fs.copyFileSync(path.join(source, 'maps/leon_municipalities.geojson'), path.join(pub, 'maps/leon_municipalities.geojson'));
   const atlas = atlasOnly(JSON.parse(fs.readFileSync(path.join(source, 'data/simulator.json'), 'utf8')));
   fs.writeFileSync(path.join(pub, 'data/simulator.json'), JSON.stringify(atlas));
   for (const route of WITHHELD_ROUTES) {

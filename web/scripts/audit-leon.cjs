@@ -9,7 +9,7 @@ const markers = [
 ];
 function auditLeon(directory) {
   const data = JSON.parse(fs.readFileSync(path.join(WEB, 'public/data/leon_special.json'), 'utf8'));
-  const allowed = ['version','as_of','geography_level','province_code','general','regional','candidates','population','census','upl_decision','notes'];
+  const allowed = ['version','as_of','geography_level','province_code','general','regional','candidates','population','census','upl_decision','notes','candidate_details','identity_policy','coverage_notes','municipal_provenance','municipalities'];
   if (Object.keys(data).some(key => !allowed.includes(key)) || allowed.some(key => !(key in data))) throw new Error('Contrato público de León no clasificado.');
   let count = 0;
   function scan(dir) {
