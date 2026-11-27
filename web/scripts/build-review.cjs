@@ -111,11 +111,12 @@ function main() {
   const cleanedPorraHtml = porraHtml.replace(`<aside role="status" class="mb-5 border p-3">${message}</aside>`, '').split(message).join('');
   if (cleanedPorraHtml !== porraHtml) fs.writeFileSync(porraHtmlPath, cleanedPorraHtml);
   const manifest = auditReview(path.join(STAGE, 'out'), path.join(STAGE, 'public'));
+  const porraConfig = JSON.parse(fs.readFileSync(path.join(STAGE, 'lib/porra_editorial_reference.json'), 'utf8'));
   // Next's export-detail.json retains the isolated outDirectory. Put the
   // manifest there too so the Vercel adapter packages the audited manifest.
   fs.writeFileSync(path.join(STAGE, 'out/review-manifest.json'), JSON.stringify({
     mode: 'review', generated_at: new Date().toISOString(), protection_verified: false,
-    public_release_authorized: false, withheld_routes: WITHHELD_ROUTES, files: manifest,
+    public_release_authorized: porraConfig.public_release_authorized === true, withheld_routes: WITHHELD_ROUTES, files: manifest,
   }, null, 2));
   for (const dir of ['out', '.next']) fs.cpSync(path.join(STAGE, dir), path.join(WEB, dir), {
     recursive: true,

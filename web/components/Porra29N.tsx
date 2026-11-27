@@ -99,13 +99,13 @@ export default function Porra29N({ editorial = null }: { editorial?: PorraEditor
       <p className="eyebrow">Mi porra</p>
       <h2 id="editorial-porra-title" className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">Mi porra para el 29N</h2>
       <p className="mt-2 text-base leading-relaxed text-stone-600">Estos son mis intervalos de diputados para las elecciones generales</p>
-      {editorial ? <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {editorial.parties.map(party => <section key={party.id} className="rounded-2xl border border-line bg-white p-5 shadow-sm" style={{ borderTopColor: party.color, borderTopWidth: 6 }} aria-label={`Horquilla de ${party.label}`}>
+      {editorial && <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {editorial.parties.map(party => <div key={party.id} className="min-w-0 rounded-2xl border border-line bg-white p-5 shadow-sm" style={{ borderTopColor: party.color, borderTopWidth: 6 }} aria-label={`Horquilla de ${party.label}`}>
           <div className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded-full" style={{ background: party.color }} /><p className="text-xl font-extrabold" style={{ color: party.color }}>{party.label}</p></div>
           <p className="mt-5 text-3xl font-extrabold tracking-tight text-ink" aria-label={`${party.min} a ${party.max}`}>{party.min}–{party.max}</p>
           <p className="mt-1 text-sm text-stone-500">diputados</p>
-        </section>)}
-      </div> : <p className="mt-5 rounded-2xl border border-line bg-white p-5 text-base font-semibold text-stone-600">Publicación pendiente de autorización.</p>}
+        </div>)}
+      </div>}
     </section>
 
     <div className="border-t border-line" aria-hidden="true" />
@@ -114,19 +114,19 @@ export default function Porra29N({ editorial = null }: { editorial?: PorraEditor
       <p className="eyebrow">Tu porra</p>
       <h2 id="porra-title" className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">Haz tu porra</h2>
       <p className="mt-2 text-base leading-relaxed text-stone-600">¿Cuántos diputados crees que conseguirá cada partido?</p>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {PARTIES.map(party => {
           const low = Number(values[party.id].min), high = Number(values[party.id].max);
           const validPair = Number.isInteger(low) && Number.isInteger(high) && high >= low && low >= 0 && high <= 350;
-          return <section key={party.id} className="rounded-2xl border border-line bg-stone-50 p-4" style={{ borderTopColor: party.color, borderTopWidth: 6 }} aria-label={`Tu horquilla de ${party.label}`}>
+          return <div key={party.id} className="min-w-0 rounded-2xl border border-line bg-stone-50 p-4" style={{ borderTopColor: party.color, borderTopWidth: 6 }} aria-label={`Tu horquilla de ${party.label}`}>
             <div className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-4 rounded-full" style={{ background: party.color }} /><p className="text-lg font-extrabold" style={{ color: party.color }}>{party.label}</p></div>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <label className="flex flex-col gap-1 text-sm font-semibold text-stone-700">Mínimo<input aria-label={`Mínimo de escaños para ${party.label}`} type="number" min="0" max="350" step="1" inputMode="numeric" className="min-h-[48px] w-full rounded-lg border border-line bg-white px-3 text-base font-bold text-ink focus:border-accent focus:outline-none" value={values[party.id].min} onChange={event => update(party.id, "min", event.target.value)} /></label>
-              <label className="flex flex-col gap-1 text-sm font-semibold text-stone-700">Máximo<input aria-label={`Máximo de escaños para ${party.label}`} type="number" min="0" max="350" step="1" inputMode="numeric" className="min-h-[48px] w-full rounded-lg border border-line bg-white px-3 text-base font-bold text-ink focus:border-accent focus:outline-none" value={values[party.id].max} onChange={event => update(party.id, "max", event.target.value)} /></label>
+            <div className="mt-4 grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
+              <label className="flex min-w-0 flex-col gap-1 text-sm font-semibold text-stone-700">Mínimo<input aria-label={`Mínimo de escaños para ${party.label}`} type="number" min="0" max="350" step="1" inputMode="numeric" className="min-h-[48px] min-w-0 w-full rounded-lg border border-line bg-white px-3 text-base font-bold text-ink focus:border-accent focus:outline-none" value={values[party.id].min} onChange={event => update(party.id, "min", event.target.value)} /></label>
+              <label className="flex min-w-0 flex-col gap-1 text-sm font-semibold text-stone-700">Máximo<input aria-label={`Máximo de escaños para ${party.label}`} type="number" min="0" max="350" step="1" inputMode="numeric" className="min-h-[48px] min-w-0 w-full rounded-lg border border-line bg-white px-3 text-base font-bold text-ink focus:border-accent focus:outline-none" value={values[party.id].max} onChange={event => update(party.id, "max", event.target.value)} /></label>
             </div>
             <div className="mt-3 h-2 rounded-full bg-stone-200" aria-hidden="true"><div className="h-2 rounded-full" style={{ marginLeft: validPair ? `${low / 350 * 100}%` : 0, width: validPair ? `${(high - low) / 350 * 100}%` : 0, background: party.color }} /></div>
             <p className="mt-2 text-sm font-semibold">{validPair ? `${low}–${high} diputados` : "Añade tu intervalo"}</p>
-          </section>;
+          </div>;
         })}
       </div>
       <div className="mt-6 grid gap-3 sm:flex sm:flex-row">
