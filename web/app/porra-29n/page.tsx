@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function PorraPage() {
-  const editorialData = PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "lib/porra_editorial_reference.json"), "utf8")));
+  const editorialData = PorraEditorialSchema.parse(JSON.parse(readFileSync(path.join(process.cwd(), "lib/porra_personal_config.json"), "utf8")
+));
   const localReview = process.env.LOCAL_REVIEW === "1" && !process.env.VERCEL && !process.env.NETLIFY && !process.env.PUBLIC_RELEASE;
   const allowEditorialIntervals = process.env.ELECTIONS_INTERNAL_REVIEW === "1" || process.env.NODE_ENV === "development" || localReview || editorialData.public_release_authorized;
   const editorial: PorraEditorial | null = allowEditorialIntervals ? editorialData : null;

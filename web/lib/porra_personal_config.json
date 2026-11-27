@@ -1,13 +1,8 @@
 {
-  "classification": "internal_review_only",
+  "kind": "personal_porra",
+  "source_class": "poll_derived",
   "public_release_authorized": false,
   "as_of": "2026-11-23",
-  "poll_count": 23,
-  "source": {
-    "label": "Toda la Prensa · recopilación de encuestas 29N",
-    "url": "https://todalaprensa.com/elecciones-29n/encuestas/"
-  },
-  "note": "Valores iniciales procedentes de una referencia externa; no son un modelo estadístico propio ni un escenario electoral conjunto.",
   "parties": [
     { "id": "PP", "label": "PP", "color": "#1B5FCC", "min": 122, "max": 140 },
     { "id": "PSOE", "label": "PSOE", "color": "#E30613", "min": 98, "max": 133 },
