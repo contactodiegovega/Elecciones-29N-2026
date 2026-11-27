@@ -1,7 +1,5 @@
 "use client";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import MiPorra29N from "@/components/MiPorra29N";
-import type { PorraEditorial } from "@/lib/porra-editorial";
 
 const PARTIES = [
   { id: "PP", label: "PP", color: "#1B5FCC" },
@@ -58,7 +56,7 @@ function validate(values: Values): string | null {
   return null;
 }
 
-export default function Porra29N({ editorial = null }: { editorial?: PorraEditorial | null }) {
+export default function Porra29N() {
   const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const storedValues = useMemo(() => {
     if (!stored) return emptyValues();
@@ -95,10 +93,6 @@ export default function Porra29N({ editorial = null }: { editorial?: PorraEditor
       <p className="eyebrow">El Último Diputado</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-6xl">Porra electoral 29N</h1>
     </header>
-
-    <MiPorra29N editorial={editorial} />
-
-    {editorial && <div className="border-t border-line" aria-hidden="true" />}
 
     <section className="rounded-2xl border border-line bg-white p-4 md:p-7" aria-labelledby="porra-title">
       <p className="eyebrow">Tu porra</p>

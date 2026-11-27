@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import MiPorra from "@/components/MiPorra";
 import Porra29N from "@/components/Porra29N";
 import { PorraEditorialSchema, type PorraEditorial } from "@/lib/porra-editorial";
 
@@ -17,5 +18,8 @@ export default function PorraPage() {
   const localReview = process.env.LOCAL_REVIEW === "1" && !process.env.VERCEL && !process.env.NETLIFY && !process.env.PUBLIC_RELEASE;
   const allowEditorialIntervals = process.env.ELECTIONS_INTERNAL_REVIEW === "1" || process.env.NODE_ENV === "development" || localReview || editorialData.public_release_authorized;
   const editorial: PorraEditorial | null = allowEditorialIntervals ? editorialData : null;
-  return <Porra29N editorial={editorial} />;
+  return <>
+    <MiPorra editorial={editorial} />
+    <Porra29N />
+  </>;
 }

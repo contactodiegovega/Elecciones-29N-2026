@@ -1,8 +1,8 @@
 import type { PorraEditorial } from "@/lib/porra-editorial";
 
-export default function MiPorra29N({ editorial }: { editorial: PorraEditorial | null }) {
+export default function MiPorra({ editorial }: { editorial: PorraEditorial | null }) {
   if (!editorial) return null;
-  return <section className="rounded-2xl border border-line bg-stone-50 p-4 md:p-7" aria-labelledby="editorial-porra-title">
+  return <article className="mx-auto max-w-6xl"><section className="rounded-2xl border border-line bg-stone-50 p-4 md:p-7" aria-labelledby="editorial-porra-title">
     <p className="eyebrow">Mi porra</p>
     <h2 id="editorial-porra-title" className="mt-1 text-2xl font-extrabold tracking-tight md:text-3xl">Mi porra para el 29N</h2>
     <p className="mt-2 text-base leading-relaxed text-stone-600">Estos son mis intervalos de diputados para las elecciones generales</p>
@@ -13,5 +13,5 @@ export default function MiPorra29N({ editorial }: { editorial: PorraEditorial | 
         <p className="mt-1 text-sm text-stone-500">diputados</p>
       </div>)}
     </div>
-  </section>;
+  </section></article>;
 }
