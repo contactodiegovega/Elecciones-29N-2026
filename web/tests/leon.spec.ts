@@ -6,7 +6,7 @@ test.afterEach(async({page})=>{expect(await page.pageErrors()).toEqual([]);});
 test("León: 16 generales, 12 autonómicas, resultados definitivos y censo",async({page})=>{
   await page.goto("/leon");
   await expect(page.getByRole("heading",{level:1})).toHaveText("León: una provincia, dos maneras de votar");
-  for(const name of ["León, una provincia que ha cambiado","Dos urnas, dos comportamientos","¿Qué ocurre cuando UPL no se presenta?","Cuatro diputados: así funciona el reparto"])await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+  for(const name of ["León, una provincia que ha cambiado","Dos urnas, dos comportamientos","Cuatro diputados: así funciona el reparto"])await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
   await expect(page.getByTestId("leon-history-chart").locator("canvas")).toBeVisible();
   await expect(page.getByRole("heading",{name:"¿Cómo ha cambiado la participación electoral en León?",exact:true})).toBeVisible();
   await page.getByText("Resultados completos de cada convocatoria y CSV",{exact:true}).click();

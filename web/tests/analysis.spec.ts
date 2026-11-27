@@ -79,12 +79,12 @@ test("atlas conectado: selección, abstención, último escaño y calculadora",a
   await expect(page.getByTestId("province-analysis")).toHaveAttribute("data-province","28");
 });
 
-test("móvil: cinco destinos, menú accesible y gráficos sin desbordamiento",async({page})=>{
+test("móvil: seis destinos, menú accesible y gráficos sin desbordamiento",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("/");
   await expect(page.getByRole("main").getByRole("link",{name:/Qué pasaría/})).toHaveCount(0);
   await page.getByRole("button",{name:"Menú",exact:true}).click();
-  await expect(page.locator("#nav-principal a")).toHaveCount(5);
+  await expect(page.locator("#nav-principal a")).toHaveCount(6);
   await page.locator("#nav-principal").getByRole("link",{name:"Participación",exact:true}).focus();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button",{name:"Menú",exact:true})).toBeFocused();
