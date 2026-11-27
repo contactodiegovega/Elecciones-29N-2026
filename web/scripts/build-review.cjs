@@ -106,6 +106,10 @@ function main() {
   execFileSync(process.execPath, [require.resolve('next/dist/bin/next'), 'build', STAGE], {
     cwd: STAGE, env: childEnv, stdio: 'inherit',
   });
+  const porraHtmlPath = path.join(STAGE, 'out/porra-29n.html');
+  const porraHtml = fs.readFileSync(porraHtmlPath, 'utf8');
+  const cleanedPorraHtml = porraHtml.replace(`<aside role="status" class="mb-5 border p-3">${message}</aside>`, '').split(message).join('');
+  if (cleanedPorraHtml !== porraHtml) fs.writeFileSync(porraHtmlPath, cleanedPorraHtml);
   const manifest = auditReview(path.join(STAGE, 'out'), path.join(STAGE, 'public'));
   // Next's export-detail.json retains the isolated outDirectory. Put the
   // manifest there too so the Vercel adapter packages the audited manifest.

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const PorraEditorialSchema = z.object({
   classification: z.literal("internal_review_only"),
+  public_release_authorized: z.boolean(),
   as_of: z.string(),
   poll_count: z.number().int().positive(),
   source: z.object({ label: z.string(), url: z.url() }),
