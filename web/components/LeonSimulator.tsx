@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ProvinceData } from "@/lib/province";
 import type { LabelRow } from "@/lib/types";
 import type { UplScenario } from "@/lib/upl-analysis";
@@ -12,7 +12,6 @@ export default function LeonSimulator({ province, candidates, scenario = null }:
   province: ProvinceData; candidates: string[]; scenario?: UplScenario | null;
 }) {
   const [year, setYear] = useState(scenario ? "scenario" : "2023");
-  useEffect(() => { if (scenario) setYear("scenario"); }, [scenario]);
   const activeScenario = year === "scenario" ? scenario : null;
   const labels = activeScenario ? activeScenario.rows : year === "2023" ? province.rows : blank2026Rows(candidates);
   const initialBlank = activeScenario ? activeScenario.initialBlank : year === "2023" ? province.turnout.votos_blancos : 0;

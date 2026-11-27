@@ -194,7 +194,7 @@ export function buildUplScenario({ province, candidates, baseKey, percentages, o
     ...Object.fromEntries(rows.map(row => [row.label, province.colors[row.label] ?? colorFor(row.label)])),
   };
   return {
-    key: `${baseKey}-${uplPercentageTotal(percentages).total}`,
+    key: `${baseKey}-${rows.map(row => `${row.label}:${row.v}`).join("|")}-${initialBlank}`,
     label: `Escenario UPL · ${base.short}`,
     baseLabel: base.label,
     baseElection: base.election,

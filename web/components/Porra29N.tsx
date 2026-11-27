@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 const PARTIES = [
   { id: "PP", label: "PP", name: "Partido Popular", color: "#1B5FCC" },
@@ -26,6 +26,22 @@ function parseStored(raw: string): Values {
   return next;
 }
 
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  return () => window.removeEventListener("storage", onStoreChange);
+}
+function getSnapshot() {
+  return window.localStorage.getItem(STORAGE_KEY) ?? "";
+}
+function getServerSnapshot() {
+  return "";
+}
+function notifyStorage(next: string | null) {
+  if (next === null) window.localStorage.removeItem(STORAGE_KEY);
+  else window.localStorage.setItem(STORAGE_KEY, next);
+  window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY, newValue: next }));
+}
+
 function validate(values: Values): string | null {
   let minimums = 0;
   for (const party of PARTIES) {
@@ -41,31 +57,33 @@ function validate(values: Values): string | null {
 }
 
 export default function Porra29N() {
-  const [values, setValues] = useState<Values>(emptyValues);
+  const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const storedValues = useMemo(() => {
+    if (!stored) return emptyValues();
+    try { return parseStored(stored); } catch { return emptyValues(); }
+  }, [stored]);
+  const [draft, setDraft] = useState<Values | null>(null);
   const [status, setStatus] = useState("");
+  const values = draft ?? storedValues;
   const error = validate(values);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) { setValues(parseStored(raw)); setStatus("Intervalos recuperados de este navegador."); }
-    } catch { setStatus("No se pudieron recuperar los intervalos guardados."); }
-  }, []);
+  const displayStatus = status || (stored ? "Intervalos recuperados de este navegador." : "");
 
   const update = (id: PartyId, field: keyof Pair, value: string) => {
-    setValues(current => ({ ...current, [id]: { ...current[id], [field]: value } }));
+    const base = draft ?? storedValues;
+    setDraft({ ...base, [id]: { ...base[id], [field]: value } });
     setStatus("");
   };
 
   const save = () => {
     if (error) { setStatus(error); return; }
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+    notifyStorage(JSON.stringify(values));
+    setDraft(null);
     setStatus("Intervalos guardados solo en este navegador.");
   };
 
   const reset = () => {
-    window.localStorage.removeItem(STORAGE_KEY);
-    setValues(emptyValues());
+    notifyStorage(null);
+    setDraft(null);
     setStatus("Intervalos borrados de este navegador.");
   };
 
@@ -110,7 +128,7 @@ export default function Porra29N() {
         <button className="leon-touch sm:w-auto" onClick={copy}>Copiar mi porra</button>
         <button className="leon-touch sm:w-auto" onClick={reset}>Borrar mis intervalos</button>
       </div>
-      {status && <p role="status" className={`mt-3 rounded-lg p-3 text-sm ${error && status === error ? "bg-red-50 text-red-900" : "bg-stone-100 text-stone-700"}`}>{status}</p>}
+      {displayStatus && <p role="status" className={`mt-3 rounded-lg p-3 text-sm ${error && displayStatus === error ? "bg-red-50 text-red-900" : "bg-stone-100 text-stone-700"}`}>{displayStatus}</p>}
     </section>
 
     <section className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950" role="note">

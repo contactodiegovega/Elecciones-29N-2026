@@ -140,7 +140,7 @@ export default function LeonSpecial({ data, province, study = null }: { data: Sp
       </div>
       <div id="laboratorio" className="leon-story leon-substory">
         <StoryHeading number="06" title="Simula otros repartos" question="¿Qué cambia si modificas una cantidad de votos?">Empieza con 2023, cambia una cantidad y mira qué pasa con los cuatro diputados. O construye desde cero una hipótesis con las listas reales de 2026. No se rellena con encuestas ni con transferencias supuestas.</StoryHeading>
-        <LeonSimulator province={province} candidates={data.candidates.rows} scenario={uplScenario} />
+        <LeonSimulator key={uplScenario?.key ?? "base"} province={province} candidates={data.candidates.rows} scenario={uplScenario} />
       </div>
     </section>
 
